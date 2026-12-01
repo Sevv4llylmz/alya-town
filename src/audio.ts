@@ -28,7 +28,7 @@ export async function loadAll(onProgress: (done: number, total: number) => void)
     ctx = new AudioContext()
   }
   await ctx.resume()
-  const manifest: Record<string, string> = await fetch(base + 'manifest.json').then((r) => r.json())
+  const manifest: Record<string, string> = await fetch(base + 'manifest.json', { cache: 'no-store' }).then((r) => r.json())
   const entries = Object.entries(manifest).filter(([k]) => !buffers.has(k))
   let done = Object.keys(manifest).length - entries.length
   const total = Object.keys(manifest).length

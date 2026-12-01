@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react'
-import { Turtle, Volume2, MessageSquareText } from 'lucide-react'
+import { Check, MessageSquareText, RotateCcw, Turtle, Volume2 } from 'lucide-react'
 import { WORDS, WT } from '../content'
 import { play, sfx } from '../audio'
 import { Deck } from '../components/Deck'
 import { Foot, shuffle } from '../components/ui'
 import { Board } from '../write/Board'
-import type { CheckResult } from '../write/check'
 import type { StepDef } from './Section'
 
 export const wordSteps: StepDef[] = [
@@ -28,17 +27,20 @@ export const wordSteps: StepDef[] = [
   { name: 'Write', line: WT.write, render: (done) => <Write onDone={done} /> },
 ]
 
-/** hear the word, write it on the board, see the colours */
+/**
+ * Hear the word, write it on the board, press Check: the right spelling appears under the board and the
+ * child decides herself whether she wrote it right. The computer does not judge her handwriting.
+ */
 function Write({ onDone }: { onDone: () => void }) {
   const order = useMemo(() => shuffle(WORDS), [])
   const [i, setI] = useState(0)
   const [attempt, setAttempt] = useState(0)
-  const [res, setRes] = useState<CheckResult | null>(null)
-  const [score, setScore] = useState<boolean[]>([])
+  const [state, setState] = useState<'write' | 'check' | 'right'>('write')
+  const [score, setScore] = useState<('ok' | 'again')[]>([])
   const w = order[i]
   const next = () => {
-    setScore((s) => [...s, !!res?.allRight && attempt === 0])
-    setRes(null)
+    setScore((s) => [...s, attempt === 0 ? 'ok' : 'again'])
+    setState('write')
     setAttempt(0)
     if (i + 1 < order.length) {
       setI(i + 1)
@@ -58,33 +60,41 @@ function Write({ onDone }: { onDone: () => void }) {
           <button className="btn btn-lav" aria-label="Hear it in a sentence" onClick={() => play('alya', w.ex.en)}>
             <MessageSquareText size={28} /> Cümlede dinle
           </button>
-          {res && (
-            <span className={'verdict ' + (res.allRight ? 'ok' : 'fix')}>
-              {res.allRight ? '✓ Every letter is right! · Bütün harfler doğru!' : 'Yeşil doğru · kırmızı yanlış · turuncu eksik harf'}
-            </span>
+        </div>
+        <Board key={w.w + attempt} word={w.w} locked={state !== 'write'} glow={state === 'right'} />
+        <div className="self-check">
+          {state === 'write' ? (
+            <button className="btn btn-teal big-btn" onClick={() => (setState('check'), play('en', w.w))}>
+              <Check size={30} strokeWidth={3} /> Check
+            </button>
+          ) : (
+            <>
+              {state === 'check' && (
+                <button className="btn btn-orange self-btn" onClick={() => (sfx('pop'), setAttempt(attempt + 1), setState('write'))}>
+                  <RotateCcw size={26} /> Yanlış yazdım, tekrar yazacağım
+                </button>
+              )}
+              <div className={'right-word' + (state === 'right' ? ' glow' : '')} data-testid="answer">
+                {w.w}
+              </div>
+              {state === 'check' && (
+                <button className="btn btn-teal self-btn" onClick={() => (sfx('star'), setState('right'))}>
+                  <Check size={26} strokeWidth={3} /> Doğru yazdım
+                </button>
+              )}
+            </>
           )}
         </div>
-        <Board
-          key={w.w}
-          word={w.w}
-          attempt={attempt}
-          onResult={(r) => {
-            setRes(r)
-            sfx(r.allRight ? 'star' : 'bad')
-            if (r.allRight) play('en', w.w)
-          }}
-        />
       </div>
       <Foot
         left={
           <span className="dots">
             {order.map((x, k) => (
-              <span key={x.w} className={'dot' + (k < i ? (score[k] ? ' done' : ' half') : k === i ? ' now' : '')} />
+              <span key={x.w} className={'dot' + (k < i ? (score[k] === 'ok' ? ' done' : ' half') : k === i ? ' now' : '')} />
             ))}
           </span>
         }
-        again={res && !res.allRight ? () => (setRes(null), setAttempt(attempt + 1)) : undefined}
-        ready={!!res}
+        ready={state === 'right'}
         next={next}
         nextLabel={i + 1 < order.length ? 'Next word' : 'Finish'}
       />

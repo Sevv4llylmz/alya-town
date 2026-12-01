@@ -18,18 +18,20 @@ export const A = (en: string, tr: string): Line => (reg('alya', en), reg('tr', t
 export const PRAISE = ['Great!', 'Super!', 'Well done!', 'Yes!', 'Perfect!'].map((p) => reg('en', p))
 
 // ------------------------------------------------------------------ the town
-export type SectionId = 'words' | 'feelings' | 'pronouns' | 'animals'
+export type SectionId = 'words' | 'feelings' | 'pronouns' | 'animals' | 'circus'
 export const SECTIONS: { id: SectionId; n: number; en: string; tr: string; bg: string; line: Line }[] = [
   { id: 'words', n: 1, en: 'Word Library', tr: 'Kelime Kütüphanesi', bg: 'kutuphane', line: L('Welcome to the Word Library!', 'Kelime Kütüphanesine hoş geldin! Önce kartlara bak, sonra kelimeleri yaz.') },
   { id: 'feelings', n: 2, en: 'Feelings Theatre', tr: 'Duygu Tiyatrosu', bg: 'tiyatro', line: L('Welcome to the Feelings Theatre!', 'Duygu Tiyatrosuna hoş geldin! Duyguları öğrenelim.') },
   { id: 'pronouns', n: 3, en: 'Friends Playground', tr: 'Arkadaş Bahçesi', bg: 'oyun-parki', line: L('Welcome to the playground!', 'Oyun bahçesine hoş geldin! Ben, sen, o, biz, siz, onlar.') },
   { id: 'animals', n: 4, en: 'Pet Park', tr: 'Hayvan Parkı', bg: 'hayvan-parki', line: L('Welcome to the Pet Park!', 'Hayvan Parkına hoş geldin! Hayvanlar, şekiller ve in, on, under.') },
+  { id: 'circus', n: 5, en: 'Circus Show', tr: 'Sirk Gösterisi', bg: 'sirk', line: L('Welcome to the Circus Show!', 'Sirk Gösterisine hoş geldin!') },
 ]
 export const T = {
   hello: L('Hello, Alya! Welcome to your town!', 'Merhaba Alya! Kasabana hoş geldin!'),
   map: L('Choose a place on the map.', 'Haritadan bir yer seç.'),
   soon: L('This place opens soon!', 'Burası yakında açılacak!'),
   sectionDone: L('You did it! You won a star!', 'Başardın! Bir yıldız kazandın!'),
+  circusDone: L('Bravo! You are the Circus Star!', 'Bravo! Sen sirkin yıldızısın!'),
   tryAgain: L('Try again!', 'Tekrar dene!'),
   answer: L('Here is the answer.', 'İşte doğru cevap.'),
   tap: L('Tap the card. Listen and look.', 'Karta dokun. Dinle ve bak.'),
@@ -55,7 +57,7 @@ export const WORDS: Word[] = [
 ]
 export const WT = {
   cards: L('Look at the words. Look at the letters!', 'Kelimelere ve harflerine dikkatle bak. Karta dokunursan Türkçesi çıkar.'),
-  write: L('Listen and write the word.', 'Kelimeyi dinle ve kutulara yaz. Her kutuya bir harf.'),
+  write: L('Listen and write the word.', 'Kelimeyi dinle ve kutulara yaz. Sonra Check düğmesine bas ve doğrusuyla karşılaştır.'),
   check: L('Let’s check!', 'Hadi kontrol edelim!'),
   right: L('Every letter is right!', 'Bütün harfler doğru!'),
   fix: L('Look at the colours and try again.', 'Renklere bak ve tekrar dene. Yeşil doğru, kırmızı yanlış, turuncu eksik harf.'),
@@ -190,4 +192,46 @@ export const AT = {
   things: L('My book is a rectangle! What shape is it?', 'Kitabım dikdörtgen! Bu eşya hangi şekil?'),
   learn: L('Listen and look: in, on, under.', 'Dinle ve bak: içinde, üstünde, altında. Kitaptaki cümleler sırayla.'),
   test: L('Now you! In, on or under?', 'Şimdi sen! İçinde mi, üstünde mi, altında mı?'),
+}
+
+// ------------------------------------------------------------------ 5 circus final + numbers 1-100
+const ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
+const TEENS = ['ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+export function numWord(n: number): string {
+  if (n === 100) return 'one hundred'
+  if (n < 10) return ONES[n]
+  if (n < 20) return TEENS[n - 10]
+  return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '')
+}
+for (let n = 1; n <= 100; n++) reg('en', numWord(n))
+/** numbers that are easy to mix up with n (13 / 30, 46 / 64, 45 / 55 …) */
+export function lookAlikes(n: number): number[] {
+  const c = new Set<number>()
+  const t = Math.floor(n / 10), o = n % 10
+  if (n >= 13 && n <= 19) c.add((n - 10) * 10)
+  if (o === 0 && t >= 3 && t <= 9) c.add(10 + t)
+  if (t >= 1 && o >= 1 && n > 20) c.add(o * 10 + t)
+  c.add(n + 10); c.add(n - 10); c.add(n + 1); c.add(n - 1)
+  return [...c].filter((x) => x >= 1 && x <= 100 && x !== n)
+}
+/** the tricky words with two wrong spellings each (reading only) */
+export const SPELL: { w: string; tr: string; wrong: [string, string] }[] = [
+  { w: 'favourite', tr: 'en sevdiğim', wrong: ['faverite', 'favurite'] },
+  { w: 'years', tr: 'yıl, yaş', wrong: ['yeers', 'yers'] },
+  { w: 'lilac', tr: 'lila', wrong: ['lilak', 'lylac'] },
+  { w: 'number', tr: 'sayı', wrong: ['namber', 'nummber'] },
+  { w: 'numbers', tr: 'sayılar', wrong: ['nambers', 'numbirs'] },
+  { w: 'table', tr: 'masa', wrong: ['tabel', 'teble'] },
+  { w: 'under', tr: 'altında', wrong: ['ander', 'undir'] },
+  { w: 'whose', tr: 'kimin', wrong: ['hose', 'whos'] },
+  { w: 'name', tr: 'isim, ad', wrong: ['neme', 'naem'] },
+]
+export const CT = {
+  balls: L('Listen and catch the number ball!', 'Dinle ve doğru sayı topunu yakala!'),
+  read: L('Read the number. Which ball is it?', 'Sayıyı oku. Hangi top?'),
+  clown: L('How does the clown feel today?', 'Bugün palyaço nasıl hissediyor? Resme bak.'),
+  pets: L('The pets do tricks! In, on or under?', 'Hayvanlar gösteri yapıyor! İçinde mi, üstünde mi, altında mı?'),
+  acro: L('The acrobats need am, is or are!', 'Akrobatlara am, is ya da are lazım!'),
+  magic: L('Magic words! Which one is right?', 'Sihirli kelimeler! Hangisi doğru yazılmış?'),
 }

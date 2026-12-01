@@ -53,6 +53,14 @@
  },
  {
   "voice": "en",
+  "text": "Welcome to the Circus Show!"
+ },
+ {
+  "voice": "tr",
+  "text": "Sirk Gösterisine hoş geldin!"
+ },
+ {
+  "voice": "en",
   "text": "Hello, Alya! Welcome to your town!"
  },
  {
@@ -82,6 +90,14 @@
  {
   "voice": "tr",
   "text": "Başardın! Bir yıldız kazandın!"
+ },
+ {
+  "voice": "en",
+  "text": "Bravo! You are the Circus Star!"
+ },
+ {
+  "voice": "tr",
+  "text": "Bravo! Sen sirkin yıldızısın!"
  },
  {
   "voice": "en",
@@ -301,7 +317,7 @@
  },
  {
   "voice": "tr",
-  "text": "Kelimeyi dinle ve kutulara yaz. Her kutuya bir harf."
+  "text": "Kelimeyi dinle ve kutulara yaz. Sonra Check düğmesine bas ve doğrusuyla karşılaştır."
  },
  {
   "voice": "en",
@@ -1306,5 +1322,453 @@
  {
   "voice": "tr",
   "text": "Şimdi sen! İçinde mi, üstünde mi, altında mı?"
+ },
+ {
+  "voice": "en",
+  "text": "one"
+ },
+ {
+  "voice": "en",
+  "text": "two"
+ },
+ {
+  "voice": "en",
+  "text": "three"
+ },
+ {
+  "voice": "en",
+  "text": "four"
+ },
+ {
+  "voice": "en",
+  "text": "five"
+ },
+ {
+  "voice": "en",
+  "text": "six"
+ },
+ {
+  "voice": "en",
+  "text": "seven"
+ },
+ {
+  "voice": "en",
+  "text": "eight"
+ },
+ {
+  "voice": "en",
+  "text": "nine"
+ },
+ {
+  "voice": "en",
+  "text": "ten"
+ },
+ {
+  "voice": "en",
+  "text": "eleven"
+ },
+ {
+  "voice": "en",
+  "text": "twelve"
+ },
+ {
+  "voice": "en",
+  "text": "thirteen"
+ },
+ {
+  "voice": "en",
+  "text": "fourteen"
+ },
+ {
+  "voice": "en",
+  "text": "fifteen"
+ },
+ {
+  "voice": "en",
+  "text": "sixteen"
+ },
+ {
+  "voice": "en",
+  "text": "seventeen"
+ },
+ {
+  "voice": "en",
+  "text": "eighteen"
+ },
+ {
+  "voice": "en",
+  "text": "nineteen"
+ },
+ {
+  "voice": "en",
+  "text": "twenty"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-one"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-two"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-three"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-four"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-five"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-six"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "twenty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "thirty"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-one"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-two"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-three"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-four"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-five"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-six"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "thirty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "forty"
+ },
+ {
+  "voice": "en",
+  "text": "forty-one"
+ },
+ {
+  "voice": "en",
+  "text": "forty-two"
+ },
+ {
+  "voice": "en",
+  "text": "forty-three"
+ },
+ {
+  "voice": "en",
+  "text": "forty-four"
+ },
+ {
+  "voice": "en",
+  "text": "forty-five"
+ },
+ {
+  "voice": "en",
+  "text": "forty-six"
+ },
+ {
+  "voice": "en",
+  "text": "forty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "forty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "forty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "fifty"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-one"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-two"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-three"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-four"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-five"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-six"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "fifty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "sixty"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-one"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-two"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-three"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-four"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-five"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-six"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "sixty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "seventy"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-one"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-two"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-three"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-four"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-five"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-six"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-seven"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-eight"
+ },
+ {
+  "voice": "en",
+  "text": "seventy-nine"
+ },
+ {
+  "voice": "en",
+  "text": "eighty"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-one"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-two"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-three"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-four"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-five"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-six"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-seven"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-eight"
+ },
+ {
+  "voice": "en",
+  "text": "eighty-nine"
+ },
+ {
+  "voice": "en",
+  "text": "ninety"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-one"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-two"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-three"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-four"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-five"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-six"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-seven"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-eight"
+ },
+ {
+  "voice": "en",
+  "text": "ninety-nine"
+ },
+ {
+  "voice": "en",
+  "text": "one hundred"
+ },
+ {
+  "voice": "en",
+  "text": "Listen and catch the number ball!"
+ },
+ {
+  "voice": "tr",
+  "text": "Dinle ve doğru sayı topunu yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Read the number. Which ball is it?"
+ },
+ {
+  "voice": "tr",
+  "text": "Sayıyı oku. Hangi top?"
+ },
+ {
+  "voice": "en",
+  "text": "How does the clown feel today?"
+ },
+ {
+  "voice": "tr",
+  "text": "Bugün palyaço nasıl hissediyor? Resme bak."
+ },
+ {
+  "voice": "en",
+  "text": "The pets do tricks! In, on or under?"
+ },
+ {
+  "voice": "tr",
+  "text": "Hayvanlar gösteri yapıyor! İçinde mi, üstünde mi, altında mı?"
+ },
+ {
+  "voice": "en",
+  "text": "The acrobats need am, is or are!"
+ },
+ {
+  "voice": "tr",
+  "text": "Akrobatlara am, is ya da are lazım!"
+ },
+ {
+  "voice": "en",
+  "text": "Magic words! Which one is right?"
+ },
+ {
+  "voice": "tr",
+  "text": "Sihirli kelimeler! Hangisi doğru yazılmış?"
  }
 ]

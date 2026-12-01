@@ -1,22 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Check, Eraser, RotateCcw, Undo2 } from 'lucide-react'
-import { read, resample, type Pt, type Reading } from './recognize'
-import { checkWord, type CheckResult } from './check'
+import { Eraser, Undo2 } from 'lucide-react'
 
+type Pt = { x: number; y: number }
 type Stroke = Pt[]
 const INK = '#3d2a66'
 
 /**
  * Writing board: one box per letter (the word length + 2, so the number of boxes does not give the answer away).
- * The child writes with a finger, a pen or the mouse. "Check" reads every box on the device and colours the result.
+ * The child writes with a finger, a pen or the mouse. Nothing is read or judged by the computer:
+ * the child compares her writing with the right word herself.
  */
-export function Board({ word, onResult, attempt }: { word: string; onResult: (r: CheckResult) => void; attempt: number }) {
+export function Board({ word, locked, glow }: { word: string; locked: boolean; glow: boolean }) {
   const count = Math.min(12, word.length + 2)
   const [strokes, setStrokes] = useState<Stroke[][]>(() => Array.from({ length: count }, () => []))
-  const [result, setResult] = useState<CheckResult | null>(null)
-  const [readings, setReadings] = useState<(Reading | null)[]>([])
-  const [forced, setForced] = useState<Set<number>>(new Set())
-  const [busy, setBusy] = useState(false)
   const order = useRef<number[]>([]) // which box got the last stroke (for undo)
   const wrap = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState(96)
@@ -24,10 +20,8 @@ export function Board({ word, onResult, attempt }: { word: string; onResult: (r:
 
   useEffect(() => {
     setStrokes(Array.from({ length: count }, () => []))
-    setResult(null)
-    setForced(new Set())
     order.current = []
-  }, [word, attempt, count])
+  }, [word, count])
 
   useLayoutEffect(() => {
     const el = wrap.current
@@ -51,110 +45,49 @@ export function Board({ word, onResult, attempt }: { word: string; onResult: (r:
   const setBox = (i: number, s: Stroke[]) => setStrokes((all) => all.map((x, k) => (k === i ? s : x)))
   const anyInk = strokes.some((s) => s.length)
 
-  function runCheck(f = forced) {
-    setBusy(true)
-    // let the "checking" label paint first
-    setTimeout(() => {
-      const rs = strokes.map((s) => {
-        const pts = s.flat()
-        if (pts.length < 2) return null
-        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
-        for (const p of pts) {
-          minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x)
-          minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y)
-        }
-        if (Math.max(maxX - minX, maxY - minY) < 0.06) return null // a tiny accidental dot
-        return read(resample(s))
-      })
-      const r = checkWord(word, rs, f)
-      setReadings(rs)
-      setResult(r)
-      setBusy(false)
-      onResult(r)
-    }, 30)
-  }
-  // a red box the child (or teacher) says is right: count it as right and check again
-  function forceRight(i: number) {
-    const f = new Set(forced).add(i)
-    setForced(f)
-    const r = checkWord(word, readings, f)
-    setResult(r)
-    onResult(r)
-  }
-
   return (
-    <div className="board" data-word={import.meta.env.DEV ? word : undefined}>
+    <div className={'board' + (glow ? ' glow' : '')} data-word={import.meta.env.DEV ? word : undefined}>
       <div className="board-boxes" ref={wrap}>
         <div className={'board-row' + (wrapRows ? ' two-rows' : '')} style={wrapRows ? { maxWidth: Math.ceil(count / 2) * (size + 8) + 40 } : undefined}>
           {strokes.map((s, i) => (
-            <div key={i} className="box-slot">
-              {result && result.gaps.some((g) => g.after === i - 1 && i === 0) && <Gap />}
-              <LetterBox
-                size={size}
-                strokes={s}
-                mark={result?.boxes[i]}
-                disabled={!!result}
-                onChange={(ns) => {
-                  if (ns.length > s.length) order.current.push(i)
-                  setBox(i, ns)
-                }}
-                onTap={() => result?.boxes[i] === 'wrong' && forceRight(i)}
-              />
-              {result && result.gaps.some((g) => g.after === i) && <Gap />}
-            </div>
+            <LetterBox
+              key={i}
+              size={size}
+              strokes={s}
+              mark={glow && s.length ? 'ok' : undefined}
+              disabled={locked}
+              onChange={(ns) => {
+                if (ns.length > s.length) order.current.push(i)
+                setBox(i, ns)
+              }}
+            />
           ))}
         </div>
       </div>
-      {result && (
-        <div className="answer-row" data-testid="answer">
-          {word.split('').map((ch, k) => (
-            <span key={k} className={'ans-letter ' + result.letters[k]}>
-              {ch}
-            </span>
-          ))}
+      {!locked && (
+        <div className="board-tools">
+          <button
+            className="btn btn-cream"
+            aria-label="Undo"
+            disabled={!anyInk}
+            onClick={() => {
+              const i = order.current.pop()
+              if (i !== undefined) setBox(i, strokes[i].slice(0, -1))
+            }}
+          >
+            <Undo2 size={26} /> Geri al
+          </button>
+          <button className="btn btn-cream" aria-label="Clear" disabled={!anyInk} onClick={() => (setStrokes(strokes.map(() => [])), (order.current = []))}>
+            <Eraser size={26} /> Temizle
+          </button>
         </div>
       )}
-      <div className="board-tools">
-        {!result ? (
-          <>
-            <button
-              className="btn btn-cream"
-              aria-label="Undo"
-              disabled={!anyInk}
-              onClick={() => {
-                const i = order.current.pop()
-                if (i !== undefined) setBox(i, strokes[i].slice(0, -1))
-              }}
-            >
-              <Undo2 size={26} /> Geri al
-            </button>
-            <button className="btn btn-cream" aria-label="Clear" disabled={!anyInk} onClick={() => (setStrokes(strokes.map(() => [])), (order.current = []))}>
-              <Eraser size={26} /> Temizle
-            </button>
-            <button className="btn btn-teal big-btn" disabled={!anyInk || busy} onClick={() => runCheck()}>
-              <Check size={30} strokeWidth={3} /> {busy ? 'Bakıyorum…' : 'Check'}
-            </button>
-          </>
-        ) : (
-          !result.allRight && (
-            <span className="hint-red">
-              <RotateCcw size={20} /> Kırmızı kutuyu doğru yazdıysan ona dokun.
-            </span>
-          )
-        )}
-      </div>
     </div>
   )
 }
 
-const Gap = () => (
-  <span className="gap-mark" aria-label="missing letter">
-    <span>?</span>
-  </span>
-)
-
 /** one box with handwriting guide lines; strokes are kept in 0..1 coordinates */
-function LetterBox({ size, strokes, mark, disabled, onChange, onTap }: { size: number; strokes: Stroke[]; mark?: string; disabled: boolean; onChange: (s: Stroke[]) => void; onTap: () => void }) {
+function LetterBox({ size, strokes, mark, disabled, onChange }: { size: number; strokes: Stroke[]; mark?: string; disabled: boolean; onChange: (s: Stroke[]) => void }) {
   const cv = useRef<HTMLCanvasElement>(null)
   const drawing = useRef<Stroke | null>(null)
   // our own copy of the strokes: fast pen moves arrive before React re-renders, so the props can be one
@@ -200,10 +133,10 @@ function LetterBox({ size, strokes, mark, disabled, onChange, onTap }: { size: n
   return (
     <canvas
       ref={cv}
-      className={'letter-box' + (mark ? ' mark-' + mark : '')}
+      className={'letter-box' + (mark ? ' mark-' + mark : '') + (disabled ? ' locked' : '')}
       style={{ width: size, height: size }}
       onPointerDown={(e) => {
-        if (disabled) return onTap()
+        if (disabled) return
         try {
           e.currentTarget.setPointerCapture(e.pointerId)
         } catch {

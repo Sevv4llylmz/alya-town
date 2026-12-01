@@ -8,9 +8,10 @@ import { wordSteps } from './sections/Words'
 import { feelingSteps } from './sections/Feelings'
 import { pronounSteps } from './sections/Pronouns'
 import { animalSteps } from './sections/Animals'
+import { circusSteps } from './sections/Circus'
 
 type Screen = 'start' | 'map' | SectionId
-const STEPS: Record<SectionId, StepDef[]> = { words: wordSteps, feelings: feelingSteps, pronouns: pronounSteps, animals: animalSteps }
+const STEPS: Record<SectionId, StepDef[]> = { words: wordSteps, feelings: feelingSteps, pronouns: pronounSteps, animals: animalSteps, circus: circusSteps }
 
 /** round clearings painted in the map, in % of the picture (landscape / portrait); 5 = the tent, for later */
 const SPOTS: { l: [number, number]; p: [number, number] }[] = [
@@ -42,7 +43,6 @@ export default function App() {
           finish={() => {
             if (!stars.includes(screen)) setStars([...stars, screen])
             setWon(screen)
-            go('map')
           }}
         />
       )}
@@ -134,7 +134,7 @@ function MapScreen({ stars, go, won, clearWon }: { stars: SectionId[]; go: (s: S
           })}
         </div>
       </div>
-      <Header line={won ? T.sectionDone : T.map} pose={won ? 'teacher/clap' : 'teacher/talk'} />
+      <Header line={T.map} pose={won ? 'teacher/clap' : 'teacher/talk'} />
     </div>
   )
 }

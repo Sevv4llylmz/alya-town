@@ -10,7 +10,7 @@ const Pic = ({ k, cls }: { k: string; cls: string }) => <img className={cls} src
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 const BE: Be[] = ['am', 'is', 'are']
 /** "You ___ my friends." and, once right, "You are my friends." with the Turkish */
-const blankRound = (key: string, pic: string, pre: string, be: Be, post: string, tr: string): Round => ({
+export const blankRound = (key: string, pic: string, pre: string, be: Be, post: string, tr: string): Round => ({
   key,
   visual: <Pic k={pic} cls="big-pic" />,
   caption: (
@@ -69,9 +69,7 @@ export const pronounSteps: StepDef[] = [
           ),
           back: (
             <>
-              <span className="big-tr">
-                {p.p} = {p.tr}
-              </span>
+              <span className="big-tr">{p.tr}</span>
               <span className="card-sentence tr-s">{p.line.tr}</span>
             </>
           ),

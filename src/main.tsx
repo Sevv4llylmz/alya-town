@@ -9,3 +9,17 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+// an old copy of the page from the browser cache? load the newest one (once)
+if (import.meta.env.PROD) {
+  fetch(import.meta.env.BASE_URL + 'version.txt', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.text() : ''))
+    .then((v) => {
+      const k = 'town-reloaded-for'
+      if (v && v.trim() !== __BUILD__ && sessionStorage.getItem(k) !== v.trim()) {
+        sessionStorage.setItem(k, v.trim())
+        location.reload()
+      }
+    })
+    .catch(() => {})
+}

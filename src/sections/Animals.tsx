@@ -48,8 +48,7 @@ function shapeRounds(): Round[] {
   }))
   return [...find, ...things]
 }
-function prepTest(): Round[] {
-  return shuffle(PREP_ROUNDS).map((r) => ({
+export const prepRound = (r: (typeof PREP_ROUNDS)[number]): Round => ({
     key: 'test-' + r.n,
     visual: <Scene items={prepItems(r)} />,
     caption: <PrepSentence {...r} blank />,
@@ -62,8 +61,8 @@ function prepTest(): Round[] {
     options: (['in', 'on', 'under'] as Prep[]).map((p) => ({ id: p, body: <span className={'opt-text prep prep-' + p}>{p}</span>, tr: PREP_TR[p] })),
     answer: r.prep,
     say: { voice: 'en', text: r.line.en },
-  }))
-}
+})
+const prepTest = () => shuffle(PREP_ROUNDS).map(prepRound)
 
 export const animalSteps: StepDef[] = [
   {

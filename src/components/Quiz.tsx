@@ -19,7 +19,7 @@ export interface Round {
   answer: string
   /** heard after the right answer (sound only) */
   say?: { voice: Voice; text: string }
-  layout?: 'pics' | 'words'
+  layout?: 'pics' | 'words' | 'balls'
 }
 
 /** filled sentence + Turkish, for captionDone */

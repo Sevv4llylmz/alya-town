@@ -54,7 +54,7 @@ export function usePlaying() {
 export function Bg({ name, soft = true }: { name: string; soft?: boolean }) {
   const portrait = usePortrait()
   return (
-    <div className="bg" style={{ backgroundImage: `url(${bgUrl(name, portrait)})` }}>
+    <div className={'bg bg-' + name} style={{ backgroundImage: name === 'sirk' ? undefined : `url(${bgUrl(name, portrait)})` }}>
       {soft && <div className="bg-soft" />}
     </div>
   )
@@ -90,18 +90,19 @@ export function Header({ line, back, n, title, pose = 'teacher/talk' }: { line: 
         {showTr && <div className="tr">{line.tr}</div>}
       </div>
       <div className="hdr-btns">
-        <button className="btn btn-sun round" aria-label="Listen again" onClick={() => play('en', line.en)}>
-          <Volume2 size={30} />
-        </button>
         <button
           className={'btn btn-pink tr-btn' + (showTr ? ' on' : '')}
           aria-label="Türkçe"
+          title="Türkçe açıklama"
           onClick={() => {
             setShowTr(true)
             play('tr', line.tr)
           }}
         >
           TR
+        </button>
+        <button className="btn btn-sun round" aria-label="Listen again" onClick={() => play('en', line.en)}>
+          <Volume2 size={30} />
         </button>
       </div>
     </header>
