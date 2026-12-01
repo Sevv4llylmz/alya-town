@@ -1,0 +1,1258 @@
+[
+ {
+  "voice": "en",
+  "text": "Great!"
+ },
+ {
+  "voice": "en",
+  "text": "Super!"
+ },
+ {
+  "voice": "en",
+  "text": "Well done!"
+ },
+ {
+  "voice": "en",
+  "text": "Yes!"
+ },
+ {
+  "voice": "en",
+  "text": "Perfect!"
+ },
+ {
+  "voice": "en",
+  "text": "Welcome to the Word Library!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kelime Kütüphanesine hoş geldin! Önce kartlara bak, sonra kelimeleri yaz."
+ },
+ {
+  "voice": "en",
+  "text": "Welcome to the Feelings Theatre!"
+ },
+ {
+  "voice": "tr",
+  "text": "Duygu Tiyatrosuna hoş geldin! Duyguları öğrenelim."
+ },
+ {
+  "voice": "en",
+  "text": "Welcome to the playground!"
+ },
+ {
+  "voice": "tr",
+  "text": "Oyun bahçesine hoş geldin! Ben, sen, o, biz, siz, onlar."
+ },
+ {
+  "voice": "en",
+  "text": "Welcome to the Pet Park!"
+ },
+ {
+  "voice": "tr",
+  "text": "Hayvan Parkına hoş geldin! Hayvanlar, şekiller ve in, on, under."
+ },
+ {
+  "voice": "en",
+  "text": "Hello, Alya! Welcome to your town!"
+ },
+ {
+  "voice": "tr",
+  "text": "Merhaba Alya! Kasabana hoş geldin!"
+ },
+ {
+  "voice": "en",
+  "text": "Choose a place on the map."
+ },
+ {
+  "voice": "tr",
+  "text": "Haritadan bir yer seç."
+ },
+ {
+  "voice": "en",
+  "text": "This place opens soon!"
+ },
+ {
+  "voice": "tr",
+  "text": "Burası yakında açılacak!"
+ },
+ {
+  "voice": "en",
+  "text": "You did it! You won a star!"
+ },
+ {
+  "voice": "tr",
+  "text": "Başardın! Bir yıldız kazandın!"
+ },
+ {
+  "voice": "en",
+  "text": "Try again!"
+ },
+ {
+  "voice": "tr",
+  "text": "Tekrar dene!"
+ },
+ {
+  "voice": "en",
+  "text": "Here is the answer."
+ },
+ {
+  "voice": "tr",
+  "text": "İşte doğru cevap."
+ },
+ {
+  "voice": "en",
+  "text": "Tap the card. Listen and look."
+ },
+ {
+  "voice": "tr",
+  "text": "Karta dokun. Dinle ve bak."
+ },
+ {
+  "voice": "en",
+  "text": "name"
+ },
+ {
+  "voice": "slow",
+  "text": "name"
+ },
+ {
+  "voice": "tr",
+  "text": "isim, ad"
+ },
+ {
+  "voice": "alya",
+  "text": "My name is Alya."
+ },
+ {
+  "voice": "tr",
+  "text": "Benim adım Alya."
+ },
+ {
+  "voice": "en",
+  "text": "years"
+ },
+ {
+  "voice": "slow",
+  "text": "years"
+ },
+ {
+  "voice": "tr",
+  "text": "yıl, yaş"
+ },
+ {
+  "voice": "alya",
+  "text": "I am seven years old."
+ },
+ {
+  "voice": "tr",
+  "text": "Ben yedi yaşındayım."
+ },
+ {
+  "voice": "en",
+  "text": "favourite"
+ },
+ {
+  "voice": "slow",
+  "text": "favourite"
+ },
+ {
+  "voice": "tr",
+  "text": "en sevdiğim"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite colour is lilac."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğim renk lila."
+ },
+ {
+  "voice": "en",
+  "text": "lilac"
+ },
+ {
+  "voice": "slow",
+  "text": "lilac"
+ },
+ {
+  "voice": "tr",
+  "text": "lila"
+ },
+ {
+  "voice": "alya",
+  "text": "My bag is lilac."
+ },
+ {
+  "voice": "tr",
+  "text": "Benim çantam lila."
+ },
+ {
+  "voice": "en",
+  "text": "number"
+ },
+ {
+  "voice": "slow",
+  "text": "number"
+ },
+ {
+  "voice": "tr",
+  "text": "sayı"
+ },
+ {
+  "voice": "alya",
+  "text": "My favourite number is six."
+ },
+ {
+  "voice": "tr",
+  "text": "En sevdiğim sayı altı."
+ },
+ {
+  "voice": "en",
+  "text": "numbers"
+ },
+ {
+  "voice": "slow",
+  "text": "numbers"
+ },
+ {
+  "voice": "tr",
+  "text": "sayılar"
+ },
+ {
+  "voice": "alya",
+  "text": "I can write numbers."
+ },
+ {
+  "voice": "tr",
+  "text": "Sayıları yazabilirim."
+ },
+ {
+  "voice": "en",
+  "text": "table"
+ },
+ {
+  "voice": "slow",
+  "text": "table"
+ },
+ {
+  "voice": "tr",
+  "text": "masa"
+ },
+ {
+  "voice": "alya",
+  "text": "The cat is on the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Kedi masanın üstünde."
+ },
+ {
+  "voice": "en",
+  "text": "under"
+ },
+ {
+  "voice": "slow",
+  "text": "under"
+ },
+ {
+  "voice": "tr",
+  "text": "altında"
+ },
+ {
+  "voice": "alya",
+  "text": "The rat is under the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Fare masanın altında."
+ },
+ {
+  "voice": "en",
+  "text": "whose"
+ },
+ {
+  "voice": "slow",
+  "text": "whose"
+ },
+ {
+  "voice": "tr",
+  "text": "kimin"
+ },
+ {
+  "voice": "alya",
+  "text": "Whose is this bag?"
+ },
+ {
+  "voice": "tr",
+  "text": "Bu çanta kimin?"
+ },
+ {
+  "voice": "en",
+  "text": "Look at the words. Look at the letters!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kelimelere ve harflerine dikkatle bak. Karta dokunursan Türkçesi çıkar."
+ },
+ {
+  "voice": "en",
+  "text": "Listen and write the word."
+ },
+ {
+  "voice": "tr",
+  "text": "Kelimeyi dinle ve kutulara yaz. Her kutuya bir harf."
+ },
+ {
+  "voice": "en",
+  "text": "Let’s check!"
+ },
+ {
+  "voice": "tr",
+  "text": "Hadi kontrol edelim!"
+ },
+ {
+  "voice": "en",
+  "text": "Every letter is right!"
+ },
+ {
+  "voice": "tr",
+  "text": "Bütün harfler doğru!"
+ },
+ {
+  "voice": "en",
+  "text": "Look at the colours and try again."
+ },
+ {
+  "voice": "tr",
+  "text": "Renklere bak ve tekrar dene. Yeşil doğru, kırmızı yanlış, turuncu eksik harf."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm happy."
+ },
+ {
+  "voice": "tr",
+  "text": "Mutluyum."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm sad."
+ },
+ {
+  "voice": "tr",
+  "text": "Üzgünüm."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm angry."
+ },
+ {
+  "voice": "tr",
+  "text": "Kızgınım."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm tired."
+ },
+ {
+  "voice": "tr",
+  "text": "Yorgunum."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm hungry."
+ },
+ {
+  "voice": "tr",
+  "text": "Açım."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm thirsty."
+ },
+ {
+  "voice": "tr",
+  "text": "Susadım."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm scared."
+ },
+ {
+  "voice": "tr",
+  "text": "Korkuyorum."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm hot."
+ },
+ {
+  "voice": "tr",
+  "text": "Sıcakladım."
+ },
+ {
+  "voice": "alya",
+  "text": "I'm cold."
+ },
+ {
+  "voice": "tr",
+  "text": "Üşüdüm."
+ },
+ {
+  "voice": "en",
+  "text": "She's happy."
+ },
+ {
+  "voice": "tr",
+  "text": "O mutlu."
+ },
+ {
+  "voice": "en",
+  "text": "She's sad."
+ },
+ {
+  "voice": "tr",
+  "text": "O üzgün."
+ },
+ {
+  "voice": "en",
+  "text": "She's angry."
+ },
+ {
+  "voice": "tr",
+  "text": "O kızgın."
+ },
+ {
+  "voice": "en",
+  "text": "She's tired."
+ },
+ {
+  "voice": "tr",
+  "text": "O yorgun."
+ },
+ {
+  "voice": "en",
+  "text": "She's hungry."
+ },
+ {
+  "voice": "tr",
+  "text": "O aç."
+ },
+ {
+  "voice": "en",
+  "text": "She's thirsty."
+ },
+ {
+  "voice": "tr",
+  "text": "O susamış."
+ },
+ {
+  "voice": "en",
+  "text": "She's scared."
+ },
+ {
+  "voice": "tr",
+  "text": "O korkmuş."
+ },
+ {
+  "voice": "en",
+  "text": "She's hot."
+ },
+ {
+  "voice": "tr",
+  "text": "O sıcaklamış."
+ },
+ {
+  "voice": "en",
+  "text": "She's cold."
+ },
+ {
+  "voice": "tr",
+  "text": "O üşümüş."
+ },
+ {
+  "voice": "en",
+  "text": "happy"
+ },
+ {
+  "voice": "tr",
+  "text": "mutlu"
+ },
+ {
+  "voice": "en",
+  "text": "sad"
+ },
+ {
+  "voice": "tr",
+  "text": "üzgün"
+ },
+ {
+  "voice": "en",
+  "text": "angry"
+ },
+ {
+  "voice": "tr",
+  "text": "kızgın"
+ },
+ {
+  "voice": "en",
+  "text": "tired"
+ },
+ {
+  "voice": "tr",
+  "text": "yorgun"
+ },
+ {
+  "voice": "en",
+  "text": "hungry"
+ },
+ {
+  "voice": "tr",
+  "text": "aç"
+ },
+ {
+  "voice": "en",
+  "text": "thirsty"
+ },
+ {
+  "voice": "tr",
+  "text": "susamış"
+ },
+ {
+  "voice": "en",
+  "text": "scared"
+ },
+ {
+  "voice": "tr",
+  "text": "korkmuş"
+ },
+ {
+  "voice": "en",
+  "text": "hot"
+ },
+ {
+  "voice": "tr",
+  "text": "sıcaklamış"
+ },
+ {
+  "voice": "en",
+  "text": "cold"
+ },
+ {
+  "voice": "tr",
+  "text": "üşümüş"
+ },
+ {
+  "voice": "en",
+  "text": "Are you happy, Alya?"
+ },
+ {
+  "voice": "tr",
+  "text": "Mutlu misin, Alya?"
+ },
+ {
+  "voice": "en",
+  "text": "Are you sad, Alya?"
+ },
+ {
+  "voice": "tr",
+  "text": "Üzgün misin, Alya?"
+ },
+ {
+  "voice": "en",
+  "text": "Are you angry, Alya?"
+ },
+ {
+  "voice": "tr",
+  "text": "Kızgın misin, Alya?"
+ },
+ {
+  "voice": "en",
+  "text": "Are you tired, Alya?"
+ },
+ {
+  "voice": "tr",
+  "text": "Yorgun misin, Alya?"
+ },
+ {
+  "voice": "en",
+  "text": "Are you hungry, Alya?"
+ },
+ {
+  "voice": "tr",
+  "text": "Aç misin, Alya?"
+ },
+ {
+  "voice": "en",
+  "text": "Are you thirsty, Alya?"
+ },
+ {
+  "voice": "tr",
+  "text": "Susamış misin, Alya?"
+ },
+ {
+  "voice": "en",
+  "text": "Are you scared, Alya?"
+ },
+ {
+  "voice": "tr",
+  "text": "Korkmuş misin, Alya?"
+ },
+ {
+  "voice": "en",
+  "text": "Are you hot, Alya?"
+ },
+ {
+  "voice": "tr",
+  "text": "Sıcaklamış misin, Alya?"
+ },
+ {
+  "voice": "en",
+  "text": "Are you cold, Alya?"
+ },
+ {
+  "voice": "tr",
+  "text": "Üşümüş misin, Alya?"
+ },
+ {
+  "voice": "alya",
+  "text": "Yes, I am."
+ },
+ {
+  "voice": "tr",
+  "text": "Evet."
+ },
+ {
+  "voice": "alya",
+  "text": "No, I'm not."
+ },
+ {
+  "voice": "tr",
+  "text": "Hayır."
+ },
+ {
+  "voice": "en",
+  "text": "How is the teacher?"
+ },
+ {
+  "voice": "tr",
+  "text": "Öğretmen nasıl?"
+ },
+ {
+  "voice": "en",
+  "text": "Tap Alya. How does she feel?"
+ },
+ {
+  "voice": "tr",
+  "text": "Alya’ya dokun. Nasıl hissediyor? Hepsine bak."
+ },
+ {
+  "voice": "en",
+  "text": "Listen to Alya. Find the picture."
+ },
+ {
+  "voice": "tr",
+  "text": "Alya’yı dinle ve doğru resmi bul."
+ },
+ {
+  "voice": "en",
+  "text": "Answer the question: yes or no?"
+ },
+ {
+  "voice": "tr",
+  "text": "Soruyu cevapla: evet mi, hayır mı? Resme bak."
+ },
+ {
+  "voice": "en",
+  "text": "Look at the teacher. How is she?"
+ },
+ {
+  "voice": "tr",
+  "text": "Öğretmene bak. O nasıl? She’s ile cevap ver."
+ },
+ {
+  "voice": "en",
+  "text": "I"
+ },
+ {
+  "voice": "tr",
+  "text": "ben"
+ },
+ {
+  "voice": "en",
+  "text": "I am Alya."
+ },
+ {
+  "voice": "tr",
+  "text": "Ben Alya’yım."
+ },
+ {
+  "voice": "en",
+  "text": "you"
+ },
+ {
+  "voice": "tr",
+  "text": "sen"
+ },
+ {
+  "voice": "en",
+  "text": "You are my friend."
+ },
+ {
+  "voice": "tr",
+  "text": "Sen benim arkadaşımsın."
+ },
+ {
+  "voice": "en",
+  "text": "he"
+ },
+ {
+  "voice": "tr",
+  "text": "o (erkek)"
+ },
+ {
+  "voice": "en",
+  "text": "He is Leo."
+ },
+ {
+  "voice": "tr",
+  "text": "O Leo."
+ },
+ {
+  "voice": "en",
+  "text": "she"
+ },
+ {
+  "voice": "tr",
+  "text": "o (kız)"
+ },
+ {
+  "voice": "en",
+  "text": "She is Mia."
+ },
+ {
+  "voice": "tr",
+  "text": "O Mia."
+ },
+ {
+  "voice": "en",
+  "text": "it"
+ },
+ {
+  "voice": "tr",
+  "text": "o (hayvan, eşya)"
+ },
+ {
+  "voice": "en",
+  "text": "It is a cat."
+ },
+ {
+  "voice": "tr",
+  "text": "O bir kedi."
+ },
+ {
+  "voice": "en",
+  "text": "we"
+ },
+ {
+  "voice": "tr",
+  "text": "biz"
+ },
+ {
+  "voice": "en",
+  "text": "We are friends."
+ },
+ {
+  "voice": "tr",
+  "text": "Biz arkadaşız."
+ },
+ {
+  "voice": "tr",
+  "text": "siz"
+ },
+ {
+  "voice": "en",
+  "text": "You are my friends."
+ },
+ {
+  "voice": "tr",
+  "text": "Siz benim arkadaşlarımsınız."
+ },
+ {
+  "voice": "en",
+  "text": "they"
+ },
+ {
+  "voice": "tr",
+  "text": "onlar"
+ },
+ {
+  "voice": "en",
+  "text": "They are happy."
+ },
+ {
+  "voice": "tr",
+  "text": "Onlar mutlu."
+ },
+ {
+  "voice": "en",
+  "text": "I, you, he, she, it, we, you, they. Tap the cards."
+ },
+ {
+  "voice": "tr",
+  "text": "Kartlara dokun. Kim kimi gösteriyor? Renklere dikkat: am, is, are."
+ },
+ {
+  "voice": "en",
+  "text": "Am, is or are?"
+ },
+ {
+  "voice": "tr",
+  "text": "Am mi, is mi, are mi? Ben ile am; o ile is; sen, biz, siz, onlar ile are."
+ },
+ {
+  "voice": "en",
+  "text": "Look at the picture. Who is it?"
+ },
+ {
+  "voice": "tr",
+  "text": "Resme bak. Alya kimi gösteriyor?"
+ },
+ {
+  "voice": "en",
+  "text": "Make the sentence. Am, is or are?"
+ },
+ {
+  "voice": "tr",
+  "text": "Cümleyi tamamla: am, is ya da are?"
+ },
+ {
+  "voice": "en",
+  "text": "I am. He is, she is, it is. You are, we are, they are."
+ },
+ {
+  "voice": "tr",
+  "text": "Ben ile am. O ile is. Sen, biz, siz ve onlar ile are."
+ },
+ {
+  "voice": "en",
+  "text": "I am hungry."
+ },
+ {
+  "voice": "en",
+  "text": "She is sad."
+ },
+ {
+  "voice": "en",
+  "text": "I am cold."
+ },
+ {
+  "voice": "en",
+  "text": "It's an elephant."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir fil."
+ },
+ {
+  "voice": "en",
+  "text": "It's a rat."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir fare."
+ },
+ {
+  "voice": "en",
+  "text": "It's a lizard."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir kertenkele."
+ },
+ {
+  "voice": "en",
+  "text": "It's a frog."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir kurbağa."
+ },
+ {
+  "voice": "en",
+  "text": "It's a spider."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir örümcek."
+ },
+ {
+  "voice": "en",
+  "text": "It's a duck."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir ördek."
+ },
+ {
+  "voice": "en",
+  "text": "It's a dog."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir köpek."
+ },
+ {
+  "voice": "en",
+  "text": "It's a cat."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir kedi."
+ },
+ {
+  "voice": "en",
+  "text": "elephant"
+ },
+ {
+  "voice": "en",
+  "text": "rat"
+ },
+ {
+  "voice": "en",
+  "text": "lizard"
+ },
+ {
+  "voice": "en",
+  "text": "frog"
+ },
+ {
+  "voice": "en",
+  "text": "spider"
+ },
+ {
+  "voice": "en",
+  "text": "duck"
+ },
+ {
+  "voice": "en",
+  "text": "dog"
+ },
+ {
+  "voice": "en",
+  "text": "cat"
+ },
+ {
+  "voice": "en",
+  "text": "It's a triangle."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir üçgen."
+ },
+ {
+  "voice": "en",
+  "text": "It's a square."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir kare."
+ },
+ {
+  "voice": "en",
+  "text": "It's a circle."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir daire."
+ },
+ {
+  "voice": "en",
+  "text": "It's a parallelogram."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir paralelkenar."
+ },
+ {
+  "voice": "en",
+  "text": "It's a rectangle."
+ },
+ {
+  "voice": "tr",
+  "text": "Bu bir dikdörtgen."
+ },
+ {
+  "voice": "en",
+  "text": "triangle"
+ },
+ {
+  "voice": "en",
+  "text": "square"
+ },
+ {
+  "voice": "en",
+  "text": "circle"
+ },
+ {
+  "voice": "en",
+  "text": "parallelogram"
+ },
+ {
+  "voice": "en",
+  "text": "rectangle"
+ },
+ {
+  "voice": "en",
+  "text": "Find the triangle!"
+ },
+ {
+  "voice": "tr",
+  "text": "Üçgen hangisi? Onu bul!"
+ },
+ {
+  "voice": "en",
+  "text": "Find the square!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kare hangisi? Onu bul!"
+ },
+ {
+  "voice": "en",
+  "text": "Find the circle!"
+ },
+ {
+  "voice": "tr",
+  "text": "Daire hangisi? Onu bul!"
+ },
+ {
+  "voice": "en",
+  "text": "Find the parallelogram!"
+ },
+ {
+  "voice": "tr",
+  "text": "Paralelkenar hangisi? Onu bul!"
+ },
+ {
+  "voice": "en",
+  "text": "Find the rectangle!"
+ },
+ {
+  "voice": "tr",
+  "text": "Dikdörtgen hangisi? Onu bul!"
+ },
+ {
+  "voice": "alya",
+  "text": "My book is a rectangle."
+ },
+ {
+  "voice": "tr",
+  "text": "Kitabım dikdörtgen."
+ },
+ {
+  "voice": "alya",
+  "text": "The clock is a circle."
+ },
+ {
+  "voice": "tr",
+  "text": "Saat daire."
+ },
+ {
+  "voice": "alya",
+  "text": "The board is a rectangle."
+ },
+ {
+  "voice": "tr",
+  "text": "Tahta dikdörtgen."
+ },
+ {
+  "voice": "alya",
+  "text": "The box is a square."
+ },
+ {
+  "voice": "tr",
+  "text": "Kutu kare."
+ },
+ {
+  "voice": "en",
+  "text": "in"
+ },
+ {
+  "voice": "tr",
+  "text": "içinde"
+ },
+ {
+  "voice": "en",
+  "text": "on"
+ },
+ {
+  "voice": "tr",
+  "text": "üstünde"
+ },
+ {
+  "voice": "en",
+  "text": "The lizard is on the backpack."
+ },
+ {
+  "voice": "tr",
+  "text": "Kertenkele sırt çantasının üstünde."
+ },
+ {
+  "voice": "en",
+  "text": "The rat is under the table."
+ },
+ {
+  "voice": "en",
+  "text": "The rat is on the book."
+ },
+ {
+  "voice": "tr",
+  "text": "Fare kitabın üstünde."
+ },
+ {
+  "voice": "en",
+  "text": "The spider is in the bag."
+ },
+ {
+  "voice": "tr",
+  "text": "Örümcek çantanın içinde."
+ },
+ {
+  "voice": "en",
+  "text": "The spider is under the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Örümcek masanın altında."
+ },
+ {
+  "voice": "en",
+  "text": "The frog is on the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Kurbağa masanın üstünde."
+ },
+ {
+  "voice": "en",
+  "text": "The lizard is in the bag."
+ },
+ {
+  "voice": "tr",
+  "text": "Kertenkele çantanın içinde."
+ },
+ {
+  "voice": "en",
+  "text": "The cat is on the book."
+ },
+ {
+  "voice": "tr",
+  "text": "Kedi kitabın üstünde."
+ },
+ {
+  "voice": "en",
+  "text": "The frog is in the bag."
+ },
+ {
+  "voice": "tr",
+  "text": "Kurbağa çantanın içinde."
+ },
+ {
+  "voice": "en",
+  "text": "The cat is under the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Kedi masanın altında."
+ },
+ {
+  "voice": "en",
+  "text": "Where's the lizard?"
+ },
+ {
+  "voice": "tr",
+  "text": "Kertenkele nerede?"
+ },
+ {
+  "voice": "en",
+  "text": "Where's the rat?"
+ },
+ {
+  "voice": "tr",
+  "text": "Fare nerede?"
+ },
+ {
+  "voice": "en",
+  "text": "Where's the spider?"
+ },
+ {
+  "voice": "tr",
+  "text": "Örümcek nerede?"
+ },
+ {
+  "voice": "en",
+  "text": "Where's the frog?"
+ },
+ {
+  "voice": "tr",
+  "text": "Kurbağa nerede?"
+ },
+ {
+  "voice": "en",
+  "text": "Where's the cat?"
+ },
+ {
+  "voice": "tr",
+  "text": "Kedi nerede?"
+ },
+ {
+  "voice": "en",
+  "text": "Tap the animals. Listen and say."
+ },
+ {
+  "voice": "tr",
+  "text": "Hayvanlara dokun. Dinle ve tekrar et."
+ },
+ {
+  "voice": "en",
+  "text": "These are shapes. Tap them."
+ },
+ {
+  "voice": "tr",
+  "text": "Bunlar şekiller. Hepsine dokun."
+ },
+ {
+  "voice": "en",
+  "text": "Listen and find the shape."
+ },
+ {
+  "voice": "tr",
+  "text": "Dinle ve şekli bul."
+ },
+ {
+  "voice": "en",
+  "text": "My book is a rectangle! What shape is it?"
+ },
+ {
+  "voice": "tr",
+  "text": "Kitabım dikdörtgen! Bu eşya hangi şekil?"
+ },
+ {
+  "voice": "en",
+  "text": "Listen and look: in, on, under."
+ },
+ {
+  "voice": "tr",
+  "text": "Dinle ve bak: içinde, üstünde, altında. Kitaptaki cümleler sırayla."
+ },
+ {
+  "voice": "en",
+  "text": "Now you! In, on or under?"
+ },
+ {
+  "voice": "tr",
+  "text": "Şimdi sen! İçinde mi, üstünde mi, altında mı?"
+ }
+]
