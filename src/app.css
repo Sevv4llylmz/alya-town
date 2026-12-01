@@ -25,6 +25,8 @@ html, body, #root { height: 100%; overflow: hidden; }
 .bubble .tr { font-size: clamp(15px, 1.6vw, 19px); line-height: 1.25; margin-top: 2px; }
 
 .hdr-btns { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.spk-row { display: flex; align-items: center; gap: 6px; }
+.mute { width: 42px; height: 42px; padding: 0; border-width: 3px; }
 .btn-pink { background: linear-gradient(#f9cadb, #f09bbb); color: #8a2d55; }
 .tr-btn { width: 64px; height: 40px; padding: 0; font-size: 20px; font-weight: 700; }
 .tr-btn.on { background: linear-gradient(#f4a6c4, #e0709b); color: #fff; }
@@ -177,12 +179,14 @@ html, body, #root { height: 100%; overflow: hidden; }
 /* phones and upright tablets */
 @media (max-width: 820px) {
   .app { padding: 8px 10px; }
-  .hdr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 8px; align-items: center; }
+  /* phone / upright tablet header: map + TR on the left, the bubble in the middle, listen + stop on the right */
+  .hdr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; row-gap: 6px; align-items: center; }
   .hdr .teacher { display: none; }
-  .hdr > .round { grid-column: 1; width: 50px; height: 50px; }
-  .hdr-btns { grid-column: 1; flex-direction: row; gap: 4px; }
-  .hdr-btns .round { width: 46px; height: 46px; }
-  .tr-btn { width: 46px; height: 46px; font-size: 16px; }
+  .hdr > .round { grid-column: 1; grid-row: 1; width: 48px; height: 48px; }
+  .hdr-btns, .spk-row { display: contents; }
+  .tr-btn { grid-column: 1; grid-row: 2; width: 48px; height: 40px; font-size: 16px; }
+  .spk { grid-column: 3; grid-row: 1; width: 48px !important; height: 48px !important; }
+  .mute { grid-column: 3; grid-row: 2; justify-self: center; width: 40px; height: 40px; }
   .hdr .bubble { grid-column: 2; grid-row: 1 / span 2; padding: 8px 14px; border-radius: 22px; }
   .bubble .en { font-size: 19px; }
   .bubble .tr { font-size: 14px; }
@@ -225,12 +229,13 @@ html, body, #root { height: 100%; overflow: hidden; }
 .win-card { position: relative; padding: 24px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
 .win-stars { display: flex; align-items: flex-end; gap: 6px; }
 .win-place { font-family: var(--font-display); font-weight: 600; font-size: 20px; color: #8a6cc9; }
-.win-alya { height: min(48vh, 380px); margin-right: -30px; position: relative; z-index: 1; animation: hop 1s ease-in-out infinite; filter: drop-shadow(0 10px 10px rgba(40, 30, 80, .3)); }
+.win-wrap { position: relative; }
+.win-alya { height: min(48vh, 380px); position: absolute; right: calc(100% - 30px); bottom: 0; z-index: 1; animation: hop 1s ease-in-out infinite; filter: drop-shadow(0 10px 10px rgba(40, 30, 80, .3)); }
 @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
 .confetti i { position: absolute; top: -20px; width: 12px; height: 18px; border-radius: 3px; animation: fall 3s linear infinite; }
 @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
-@media (max-width: 820px) { .win-overlay { flex-direction: column; } .win-alya { height: 26vh; margin: 0 0 -20px; } .win-card { padding: 18px 22px; } }
+@media (max-width: 820px) { .win-alya { height: 24vh; right: 0; left: 0; margin: 0 auto; bottom: calc(100% - 24px); } .win-card { padding: 18px 22px; } }
 
 /* circus: tent stripes and a ring, drawn in CSS */
 .bg-sirk .bg-soft { background: rgba(255, 248, 255, .3); backdrop-filter: blur(1px); }
@@ -246,3 +251,72 @@ html, body, #root { height: 100%; overflow: hidden; }
 .num-word { font-family: var(--font-display); font-weight: 700; font-size: clamp(40px, 6vw, 76px); color: #8a3a5c; }
 .spell { font-family: var(--font-body); font-weight: 900; font-size: clamp(28px, 3.6vw, 44px); letter-spacing: .06em; color: #3d2a66; }
 @media (max-width: 820px) { .options.balls { grid-template-columns: repeat(2, auto); } .options.balls .choice { width: 26vw; height: 26vw; max-width: 130px; max-height: 130px; } }
+
+/* ================= layout pass for tablets and phones (comes last, so it wins) ================= */
+
+/* flash cards: the card and its arrows sit together in the middle, as big as the space allows */
+.deck-body { container-type: size; justify-content: center; gap: 12px; }
+.deck-body .flip-box { flex: none; container-type: normal; align-items: center; }
+.flip { width: min(100cqw, calc((100cqh - 80px) * 1.6), 760px); }
+.flip.wide { width: min(100cqw, calc((100cqh - 80px) * 1.5), 860px); }
+
+/* questions: the picture fits its half, answers never get wider than a comfortable column */
+.quiz-visual { container-type: size; }
+.quiz-visual .scene { width: min(100cqw, calc(100cqh * 5 / 3), 640px); height: auto; }
+.options.words { width: 100%; max-width: 520px; }
+
+@media (max-width: 820px) {
+  /* phone + upright tablet: tall cards */
+  .flip, .flip.wide { aspect-ratio: 4 / 5; width: min(100cqw, calc((100cqh - 74px) * .8), 560px); }
+  .card-pic, .card-pic.wide-pic { height: 46%; max-width: 92%; }
+  .card-scene { height: auto; width: 92%; }
+  /* picture answers: 2 x 2, big */
+  .options.pics { display: grid; grid-template-columns: repeat(2, auto); gap: 10px; justify-content: center; }
+  .options.pics .choice { width: min(40vw, 20vh, 220px); height: min(40vw, 20vh, 220px); max-width: none; max-height: none; }
+  .quiz-side { gap: 8px; }
+  .steps { gap: 5px; }
+  .step { font-size: 12px; padding: 2px 8px; border-width: 2px; }
+  .foot { flex-wrap: nowrap; }
+  .dots { gap: 4px; padding: 5px 8px; }
+  .dot { width: 12px; height: 12px; }
+}
+
+/* upright tablets (iPad): everything a size bigger */
+@media (min-width: 600px) and (max-width: 820px) {
+  .app { padding: 14px 18px; }
+  .hdr > .round, .spk { width: 60px !important; height: 60px !important; }
+  .tr-btn { width: 60px; height: 48px; font-size: 20px; }
+  .mute { width: 48px; height: 48px; }
+  .bubble-title { font-size: 18px; }
+  .bubble .en { font-size: 26px; }
+  .bubble .tr { font-size: 19px; }
+  .step { font-size: 16px; padding: 3px 12px; }
+  .q-text { font-size: 34px; }
+  .opt-text { font-size: 30px; }
+  .options.words .choice { min-height: 70px; }
+  .opt-tr { font-size: 19px; }
+  .options.pics .choice { width: min(34vw, 20vh, 240px); height: min(34vw, 20vh, 240px); }
+  .options.balls .choice { width: 150px; height: 150px; max-width: none; max-height: none; }
+  .ball-num { font-size: 58px; }
+  .dot { width: 16px; height: 16px; }
+  .counter { font-size: 26px; }
+  .card-nav .round { width: 60px; height: 60px; }
+  .nav-listen { width: 70px; height: 60px; }
+}
+
+/* landscape tablets / small laptops */
+@media (min-width: 821px) {
+  .options.pics .choice { width: min(19vw, 30vh, 230px); height: min(19vw, 30vh, 230px); }
+  .self-check { flex-wrap: nowrap; }
+}
+@media (min-width: 821px) and (max-width: 1200px) {
+  .self-btn { font-size: 17px; padding: 8px 12px; }
+  .right-word { font-size: 44px; padding: 0 18px; }
+}
+/* start screen: Alya leans on the card instead of being cut off on narrower screens */
+@media (min-width: 821px) { .start-wrap .hero { right: calc(100% - 28px); z-index: 1; height: min(52vh, 420px); } }
+
+/* landscape map: always the whole width, so no place is cut off on 4:3 tablets; the gap above and below
+   shows the same map blurred */
+.map-cover::before { content: ''; position: absolute; inset: -30px; background: var(--map) center / cover no-repeat; filter: blur(16px) saturate(1.1); }
+.map-box.l { width: 100vw; height: auto; aspect-ratio: 1672 / 941; }

@@ -33,8 +33,9 @@ export function Board({ word, locked, glow }: { word: string; locked: boolean; g
       const one = Math.min(160, (w - (count - 1) * 8) / count, h - 20)
       const per = Math.ceil(count / 2)
       const two = Math.min(160, (w - (per - 1) * 8) / per, (h - 30) / 2)
-      setSize(Math.max(40, one >= 70 || two <= one ? one : two))
-      setWrap(one < 70 && two > one)
+      // whichever gives the bigger boxes (tablets upright: two rows of big boxes)
+      setSize(Math.max(40, one, two))
+      setWrap(two > one + 4)
     }
     fit()
     const ro = new ResizeObserver(fit)

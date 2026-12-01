@@ -57,19 +57,21 @@ function WinCard({ id, title, onMap }: { id: SectionId; title: string; onMap: ()
           <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 9) * 0.25}s`, background: ['#f7d77b', '#40c9c6', '#c8a2e0', '#f09bbb', '#3fae6a'][i % 5] }} />
         ))}
       </div>
-      <img className="win-alya" src={img('alya/jump')} alt="" />
-      <div className="panel win-card">
-        <div className="win-stars">
-          <Star size={54} fill="#f7d77b" color="#e0a72e" />
-          <Star size={78} fill="#f7d77b" color="#e0a72e" />
-          <Star size={54} fill="#f7d77b" color="#e0a72e" />
+      <div className="win-wrap">
+        <img className="win-alya" src={img('alya/jump')} alt="" />
+        <div className="panel win-card">
+          <div className="win-stars">
+            <Star size={54} fill="#f7d77b" color="#e0a72e" />
+            <Star size={78} fill="#f7d77b" color="#e0a72e" />
+            <Star size={54} fill="#f7d77b" color="#e0a72e" />
+          </div>
+          <h1 className="title">{id === 'circus' ? 'Circus Star!' : 'You did it!'}</h1>
+          <div className="tr big">{id === 'circus' ? 'Sirkin yıldızı sensin!' : 'Başardın!'}</div>
+          <div className="win-place">{title}</div>
+          <button className="btn btn-teal big-btn pulse" onClick={onMap}>
+            <MapIcon size={28} /> Map
+          </button>
         </div>
-        <h1 className="title">{id === 'circus' ? 'Circus Star!' : 'You did it!'}</h1>
-        <div className="tr big">{id === 'circus' ? 'Sirkin yıldızı sensin!' : 'Başardın!'}</div>
-        <div className="win-place">{title}</div>
-        <button className="btn btn-teal big-btn pulse" onClick={onMap}>
-          <MapIcon size={28} /> Map
-        </button>
       </div>
     </div>
   )

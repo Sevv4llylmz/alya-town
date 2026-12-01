@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { ArrowRight, Map as MapIcon, RotateCcw, Volume2 } from 'lucide-react'
-import { onPlaying, play, type keyOf } from '../audio'
+import { ArrowRight, Map as MapIcon, RotateCcw, Volume2, VolumeX } from 'lucide-react'
+import { onPlaying, play, stop, type keyOf } from '../audio'
 import type { Line, Voice } from '../content'
 
 export const img = (k: string) => `${import.meta.env.BASE_URL}assets/${k}.webp`
@@ -101,9 +101,14 @@ export function Header({ line, back, n, title, pose = 'teacher/talk' }: { line: 
         >
           TR
         </button>
-        <button className="btn btn-sun round" aria-label="Listen again" onClick={() => play('en', line.en)}>
-          <Volume2 size={30} />
-        </button>
+        <div className="spk-row">
+          <button className="btn btn-sun round spk" aria-label="Listen again" onClick={() => play('en', line.en)}>
+            <Volume2 size={30} />
+          </button>
+          <button className="btn btn-cream mute" aria-label="Stop the voice" title="Sesi durdur" onClick={() => stop()}>
+            <VolumeX size={22} />
+          </button>
+        </div>
       </div>
     </header>
   )

@@ -101,7 +101,7 @@ function MapScreen({ stars, go, won, clearWon }: { stars: SectionId[]; go: (s: S
   return (
     <div className="screen map-screen">
       {/* one picture for the whole screen; the places sit right on its painted clearings */}
-      <div className="map-cover">
+      <div className="map-cover" style={{ ['--map' as string]: `url(${bgUrl('harita', portrait)})` }}>
         <div className={'map-box ' + (portrait ? 'p' : 'l')}>
           <img src={bgUrl('harita', portrait)} alt="" draggable={false} />
           {SPOTS.map((sp, k) => {

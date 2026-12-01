@@ -33,7 +33,8 @@ function beRounds(): Round[] {
 }
 function whoRounds(): Round[] {
   return shuffle(PRONS).map((p) => {
-    const wrong = shuffle(PRONS.filter((x) => x.p !== p.p)).slice(0, 2)
+    // two different words on the buttons (never "You" twice)
+    const wrong = shuffle(PRONS.filter((x) => x.p !== p.p)).filter((x, k, a) => a.findIndex((y) => y.p === x.p) === k).slice(0, 2)
     return {
       key: 'who-' + p.id,
       visual: <Pic k={p.pic} cls="big-pic" />,
