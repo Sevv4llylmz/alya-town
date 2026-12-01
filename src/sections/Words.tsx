@@ -17,21 +17,10 @@ export const wordSteps: StepDef[] = [
         onDone={done}
         cards={WORDS.map((w) => ({
           key: w.w,
-          front: (
-            <>
-              <span className="big-word">{w.w}</span>
-              <span className="card-sentence">{w.ex.en}</span>
-            </>
-          ),
-          back: (
-            <>
-              <span className="big-tr">{w.tr}</span>
-              <span className="card-sentence tr-s">{w.ex.tr}</span>
-              <span className="small-en">{w.w}</span>
-            </>
-          ),
-          say: [{ voice: 'en', text: w.w }, { voice: 'alya', text: w.ex.en }],
-          sayBack: [{ voice: 'tr', text: w.tr }, { voice: 'tr', text: w.ex.tr }],
+          front: <span className="big-word">{w.w}</span>,
+          back: <span className="big-tr">{w.tr}</span>,
+          say: [{ voice: 'en', text: w.w }],
+          sayBack: [{ voice: 'tr', text: w.tr }],
         }))}
       />
     ),

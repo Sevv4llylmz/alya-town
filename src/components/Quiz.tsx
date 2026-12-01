@@ -1,27 +1,38 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Check, Volume2 } from 'lucide-react'
-import { play, playBoth, sfx } from '../audio'
-import { PRAISE, type Line, type Voice } from '../content'
+import { play, sfx } from '../audio'
+import { PRAISE, type Voice } from '../content'
 import { Choice, Foot, pick, shuffle, type Mark } from './ui'
 
 export interface Round {
   key: string
   /** what is asked (spoken when the round opens) */
   ask?: { voice: Voice; text: string }
-  /** big picture or scene above the answers */
+  /** big picture or scene beside the answers */
   visual?: ReactNode
-  /** text under the picture, e.g. "The lizard is ___ the bag." */
+  /** the question text, e.g. "The lizard is ___ the bag." */
   caption?: ReactNode
-  options: { id: string; body: ReactNode }[]
+  /** the same place after the right answer: the filled sentence and its Turkish (no extra box) */
+  captionDone?: ReactNode
+  /** tr: Turkish shown inside the option once it is the right answer */
+  options: { id: string; body: ReactNode; tr?: string }[]
   answer: string
-  /** said after the right answer (the whole sentence), with its Turkish written */
-  after?: Line & { voice?: Voice; say?: string }
+  /** heard after the right answer (sound only) */
+  say?: { voice: Voice; text: string }
   layout?: 'pics' | 'words'
 }
 
+/** filled sentence + Turkish, for captionDone */
+export const Solved = ({ children, tr }: { children: ReactNode; tr: string }) => (
+  <>
+    <span className="q-text">{children}</span>
+    <span className="cap-tr">{tr}</span>
+  </>
+)
+
 /**
- * One question at a time. Right: green at once, the full sentence is said and shown, the Next button is
- * ready immediately (no waiting). Wrong: red + shake; after two wrong answers the right one glows.
+ * One question at a time. Right: the chosen answer turns green at once and the sentence is heard,
+ * Next is ready immediately. Wrong: red + shake; after two wrong answers the right one glows.
  */
 export function Quiz({ rounds: given, onDone, doneLabel = 'Next' }: { rounds: Round[]; onDone: () => void; doneLabel?: string }) {
   // made once: a new shuffle on every repaint would swap the question under the child's finger
@@ -45,7 +56,7 @@ export function Quiz({ rounds: given, onDone, doneLabel = 'Next' }: { rounds: Ro
     if (id === r.answer) {
       setRight(true)
       sfx('good')
-      if (r.after) play(r.after.voice ?? 'en', r.after.say ?? r.after.en)
+      if (r.say) play(r.say.voice, r.say.text)
       else play('en', pick(PRAISE))
     } else {
       sfx('bad')
@@ -60,14 +71,15 @@ export function Quiz({ rounds: given, onDone, doneLabel = 'Next' }: { rounds: Ro
         <div className="quiz-side">
           {r.ask && (
             <button className="btn btn-sun ask-btn" onClick={() => play(r.ask!.voice, r.ask!.text)} aria-label="Listen again">
-              <Volume2 size={30} /> {r.layout === 'pics' && !r.visual ? '' : r.ask.text}
+              <Volume2 size={34} />
             </button>
           )}
-          {r.caption && <div className="caption">{r.caption}</div>}
+          {(r.caption || r.captionDone) && <div className="caption">{right && r.captionDone ? r.captionDone : r.caption}</div>}
           <div className={'options ' + (r.layout ?? 'words')}>
             {opts.map((o) => (
               <Choice key={o.id} mark={markOf(o.id)} onClick={() => choose(o.id)}>
                 {o.body}
+                {right && o.id === r.answer && o.tr && <span className="opt-tr">{o.tr}</span>}
                 {markOf(o.id) === 'right' && (
                   <span className="tick-mark">
                     <Check size={26} strokeWidth={4} />
@@ -76,12 +88,6 @@ export function Quiz({ rounds: given, onDone, doneLabel = 'Next' }: { rounds: Ro
               </Choice>
             ))}
           </div>
-          {right && r.after && (
-            <button className="after" onClick={() => (r.after!.voice ? play(r.after!.voice, r.after!.say ?? r.after!.en) : playBoth(r.after!.en, r.after!.tr))}>
-              <span className="after-en">{r.after.en}</span>
-              <span className="after-tr">{r.after.tr}</span>
-            </button>
-          )}
         </div>
       </div>
       <Foot

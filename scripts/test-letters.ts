@@ -1,11 +1,11 @@
 // How good is the letter reader? Leave-one-font-out: each font is "the child", the others are the templates.
 // Run: npx tsx scripts/test-letters.ts
 import raw from '../src/write/letters.json'
-import { _templates, scores, RATIO } from '../src/write/recognize'
+import { _templates, scores, nearOf } from '../src/write/recognize'
 
 const data = raw as Record<string, number[][][]>
 const letters = Object.keys(data)
-const nFonts = Math.max(...letters.map((l) => data[l].length))
+const nFonts = Math.max(...letters.map((l) => data[l].length)) // small + capital forms
 let top1 = 0, fitOk = 0, n = 0, falseFit = 0, nWrong = 0
 const confusions: Record<string, number> = {}
 for (let f = 0; f < nFonts; f++) {
@@ -22,7 +22,7 @@ for (let f = 0; f < nFonts; f++) {
     n++
     if (s[0].ch === l) top1++
     else confusions[`${l}->${s[0].ch}`] = (confusions[`${l}->${s[0].ch}`] ?? 0) + 1
-    const near = s.filter((x) => x.d <= s[0].d * RATIO).map((x) => x.ch).slice(0, 4)
+    const near = nearOf(s)
     if (near.includes(l)) fitOk++
     // a wrong letter written where another was expected: how often would we wrongly accept it?
     for (const other of letters) {

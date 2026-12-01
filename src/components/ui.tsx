@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { ArrowRight, Map as MapIcon, RotateCcw, Volume2 } from 'lucide-react'
-import { onPlaying, play, playBoth, type keyOf } from '../audio'
+import { onPlaying, play, type keyOf } from '../audio'
 import type { Line, Voice } from '../content'
 
 export const img = (k: string) => `${import.meta.env.BASE_URL}assets/${k}.webp`
@@ -65,8 +65,11 @@ export function Bg({ name, soft = true }: { name: string; soft?: boolean }) {
  * spoken when it changes), and a listen-again button.
  */
 export function Header({ line, back, n, title, pose = 'teacher/talk' }: { line: Line; back?: () => void; n?: number; title?: string; pose?: string }) {
+  // the Turkish help is hidden until the pink TR button is pressed
+  const [showTr, setShowTr] = useState(false)
   useEffect(() => {
-    playBoth(line.en, line.tr)
+    setShowTr(false)
+    play('en', line.en)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [line.en])
   return (
@@ -84,11 +87,23 @@ export function Header({ line, back, n, title, pose = 'teacher/talk' }: { line: 
           </div>
         )}
         <div className="en">{line.en}</div>
-        <div className="tr">{line.tr}</div>
+        {showTr && <div className="tr">{line.tr}</div>}
       </div>
-      <button className="btn btn-sun round" aria-label="Listen again" onClick={() => playBoth(line.en, line.tr)}>
-        <Volume2 size={32} />
-      </button>
+      <div className="hdr-btns">
+        <button className="btn btn-sun round" aria-label="Listen again" onClick={() => play('en', line.en)}>
+          <Volume2 size={30} />
+        </button>
+        <button
+          className={'btn btn-pink tr-btn' + (showTr ? ' on' : '')}
+          aria-label="Türkçe"
+          onClick={() => {
+            setShowTr(true)
+            play('tr', line.tr)
+          }}
+        >
+          TR
+        </button>
+      </div>
     </header>
   )
 }

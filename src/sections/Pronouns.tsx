@@ -1,6 +1,6 @@
-import { BE_TR, FILL, PRONS, PT, type Be } from '../content'
+import { FILL, PRONS, PT, type Be } from '../content'
 import { Deck } from '../components/Deck'
-import { Quiz, type Round } from '../components/Quiz'
+import { Quiz, Solved, type Round } from '../components/Quiz'
 import { img, shuffle } from '../components/ui'
 import type { StepDef } from './Section'
 
@@ -8,22 +8,28 @@ import type { StepDef } from './Section'
 export const BeWord = ({ be }: { be: Be }) => <span className={'be be-' + be}>{be}</span>
 const Pic = ({ k, cls }: { k: string; cls: string }) => <img className={cls} src={img(k)} alt="" draggable={false} />
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
+const BE: Be[] = ['am', 'is', 'are']
+/** "You ___ my friends." and, once right, "You are my friends." with the Turkish */
+const blankRound = (key: string, pic: string, pre: string, be: Be, post: string, tr: string): Round => ({
+  key,
+  visual: <Pic k={pic} cls="big-pic" />,
+  caption: (
+    <span className="q-text">
+      {pre} <span className="blank">___</span> {post}
+    </span>
+  ),
+  captionDone: (
+    <Solved tr={tr}>
+      {pre} <BeWord be={be} /> {post}
+    </Solved>
+  ),
+  options: BE.map((b) => ({ id: b, body: <BeWord be={b} /> })),
+  answer: be,
+  say: { voice: 'en', text: `${pre} ${be} ${post}` },
+})
 
 function beRounds(): Round[] {
-  return shuffle(PRONS).map((p) => ({
-    key: 'be-' + p.id,
-    // only the pronoun is said: the sentence would give the answer away
-    ask: { voice: 'en', text: p.p },
-    visual: <Pic k={p.pic} cls="big-pic" />,
-    caption: (
-      <span className="q-text">
-        <span className={'pron be-' + p.be}>{cap(p.p)}</span> ___ ?
-      </span>
-    ),
-    options: (['am', 'is', 'are'] as Be[]).map((b) => ({ id: b, body: <BeWord be={b} /> })),
-    answer: p.be,
-    after: p.line,
-  }))
+  return shuffle(PRONS).map((p) => blankRound('be-' + p.id, p.pic, cap(p.p), p.be, p.line.en.slice(cap(p.p).length + p.be.length + 2), p.line.tr))
 }
 function whoRounds(): Round[] {
   return shuffle(PRONS).map((p) => {
@@ -32,25 +38,14 @@ function whoRounds(): Round[] {
       key: 'who-' + p.id,
       visual: <Pic k={p.pic} cls="big-pic" />,
       caption: <span className="q-text">Who? · Kim?</span>,
-      options: [p, ...wrong].map((x) => ({ id: x.id, body: <span className="opt-text">{cap(x.p)} {x.id === 'youall' ? '(siz)' : x.id === 'you' ? '(sen)' : ''}</span> })),
+      options: [p, ...wrong].map((x) => ({ id: x.id, body: <span className="opt-text">{cap(x.p)}</span>, tr: x.tr })),
       answer: p.id,
-      after: p.line,
+      say: { voice: 'en', text: p.line.en },
     }
   })
 }
 function fillRounds(): Round[] {
-  return shuffle(FILL).map((f) => ({
-    key: 'fill-' + f.pre + f.post,
-    visual: <Pic k={f.pic} cls="big-pic" />,
-    caption: (
-      <span className="q-text">
-        {f.pre} <span className="blank">___</span> {f.post}
-      </span>
-    ),
-    options: (['am', 'is', 'are'] as Be[]).map((b) => ({ id: b, body: <BeWord be={b} /> })),
-    answer: f.be,
-    after: { en: `${f.pre} ${f.be} ${f.post}`, tr: f.tr },
-  }))
+  return shuffle(FILL).map((f) => blankRound('fill-' + f.pre + f.post, f.pic, f.pre, f.be, f.post, f.tr))
 }
 
 export const pronounSteps: StepDef[] = [
@@ -78,9 +73,6 @@ export const pronounSteps: StepDef[] = [
                 {p.p} = {p.tr}
               </span>
               <span className="card-sentence tr-s">{p.line.tr}</span>
-              <span className="small-en">
-                {cap(p.p)} {p.be} · <span className={'be-' + p.be + ' plain'}>{p.be}</span> → {BE_TR[p.be]}
-              </span>
             </>
           ),
           say: [{ voice: 'en', text: p.line.en }],

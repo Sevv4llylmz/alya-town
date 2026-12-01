@@ -7,6 +7,7 @@
  * looks like (used only to explain a mistake).
  */
 import raw from './letters.json'
+import { HAND } from './hand'
 
 export type Pt = { x: number; y: number }
 type Cloud = Pt[]
@@ -93,6 +94,8 @@ function match(a: Cloud, b: Cloud) {
 const TEMPLATES: Record<string, Cloud[]> = Object.fromEntries(
   Object.entries(raw as Record<string, number[][][]>).map(([ch, list]) => [ch, list.map((c) => normalize(c.map(([x, y]) => ({ x, y }))))]),
 )
+// children's handwriting shapes (hand.ts) on top of the font shapes
+for (const [ch, list] of Object.entries(HAND)) for (const strokes of list) TEMPLATES[ch].push(normalize(resample(strokes)))
 
 /** distance of the drawing to every letter (smaller = more alike), best first */
 export function scores(points: Pt[], only?: string[]): { ch: string; d: number }[] {
@@ -108,11 +111,16 @@ export interface Reading {
   /** letters the drawing could reasonably be, best first */
   near: string[]
 }
-/** RATIO: a letter "fits" when it is not much worse than the best guess. */
-export const RATIO = 1.18
+/**
+ * Generous on purpose: the child knows the word, so a letter "fits" when it is among the 5 closest
+ * letters and not much further away than the best guess. Capitals count as the same letter.
+ */
+export const RATIO = 1.5
+export const TOP = 5
+export const nearOf = (s: { ch: string; d: number }[]) => s.slice(0, TOP).filter((x) => x.d <= s[0].d * RATIO).map((x) => x.ch)
 export function read(points: Pt[]): Reading {
   const s = scores(points)
-  return { best: s[0].ch, near: s.filter((x) => x.d <= s[0].d * RATIO).slice(0, 4).map((x) => x.ch) }
+  return { best: s[0].ch, near: nearOf(s) }
 }
 export const fits = (r: Reading, ch: string) => r.near.includes(ch.toLowerCase())
 export { TEMPLATES as _templates, normalize as _normalize }

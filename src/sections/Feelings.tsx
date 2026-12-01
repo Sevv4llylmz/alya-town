@@ -1,4 +1,4 @@
-import { ARE_YOU, FEELINGS, FEEL_TR, FEEL_WORD, FT, HOW_TEACHER, IM, NO, SHE, YES, type Feeling } from '../content'
+import { ARE_YOU, FEELINGS, FEEL_TR, FT, HOW_TEACHER, IM, NO, SHE, YES, type Feeling } from '../content'
 import { Deck } from '../components/Deck'
 import { Quiz, type Round } from '../components/Quiz'
 import { img, pick, shuffle } from '../components/ui'
@@ -13,7 +13,7 @@ function findRounds(): Round[] {
     ask: { voice: 'alya', text: IM[f].en },
     options: [f, ...others(f, 3)].map((x) => ({ id: x, body: <Pic k={'alya/' + x} cls="opt-pic" /> })),
     answer: f,
-    after: { ...IM[f], voice: 'alya' },
+    say: { voice: 'alya', text: IM[f].en },
     layout: 'pics',
   }))
 }
@@ -29,11 +29,11 @@ function askRounds(): Round[] {
         visual: <Pic k={'alya/' + shown} cls="big-pic" />,
         caption: <span className="q-text">{ARE_YOU[asked].en}</span>,
         options: [
-          { id: 'yes', body: <span className="opt-text">{YES.en}</span> },
-          { id: 'no', body: <span className="opt-text">{NO.en}</span> },
+          { id: 'yes', body: <span className="opt-text">{YES.en}</span>, tr: YES.tr },
+          { id: 'no', body: <span className="opt-text">{NO.en}</span>, tr: NO.tr },
         ],
         answer: yes ? 'yes' : 'no',
-        after: yes ? { ...YES, voice: 'alya' as const } : { en: `${NO.en} ${IM[shown].en}`, tr: `${NO.tr} ${IM[shown].tr}`, voice: 'alya' as const, say: NO.en },
+        say: { voice: 'alya' as const, text: yes ? YES.en : NO.en },
       }
     })
 }
@@ -45,9 +45,9 @@ function teacherRounds(): Round[] {
       ask: { voice: 'en' as const, text: HOW_TEACHER.en },
       visual: <Pic k={'teacher/' + f} cls="big-pic" />,
       caption: <span className="q-text">{HOW_TEACHER.en}</span>,
-      options: [f, ...others(f, 2)].map((x) => ({ id: x, body: <span className="opt-text">{SHE[x].en}</span> })),
+      options: [f, ...others(f, 2)].map((x) => ({ id: x, body: <span className="opt-text">{SHE[x].en}</span>, tr: SHE[x].tr })),
       answer: f,
-      after: SHE[f],
+      say: { voice: 'en' as const, text: SHE[f].en },
     }))
 }
 
@@ -64,18 +64,11 @@ export const feelingSteps: StepDef[] = [
             <>
               <Pic k={'alya/' + f} cls="card-pic" />
               <span className="big-word">{f}</span>
-              <span className="card-sentence">{IM[f].en}</span>
             </>
           ),
-          back: (
-            <>
-              <span className="big-tr">{FEEL_TR[f]}</span>
-              <span className="card-sentence tr-s">{IM[f].tr}</span>
-              <span className="small-en">{IM[f].en}</span>
-            </>
-          ),
-          say: [{ voice: 'en', text: FEEL_WORD[f].en }, { voice: 'alya', text: IM[f].en }],
-          sayBack: [{ voice: 'tr', text: IM[f].tr }],
+          back: <span className="big-tr">{FEEL_TR[f]}</span>,
+          say: [{ voice: 'en', text: f }],
+          sayBack: [{ voice: 'tr', text: FEEL_TR[f] }],
         }))}
       />
     ),

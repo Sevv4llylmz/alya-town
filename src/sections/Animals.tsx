@@ -1,6 +1,6 @@
 import { ANIMALS, AT, FIND_SHAPE, PREP_ROUNDS, PREP_TR, SHAPES, SHAPE_THINGS, type Prep, type Shape } from '../content'
 import { Deck } from '../components/Deck'
-import { Quiz, type Round } from '../components/Quiz'
+import { Quiz, Solved, type Round } from '../components/Quiz'
 import { Scene, prepItems } from '../components/Scene'
 import { img, shuffle } from '../components/ui'
 import type { StepDef } from './Section'
@@ -34,16 +34,17 @@ function shapeRounds(): Round[] {
     ask: { voice: 'en', text: FIND_SHAPE[s.id].en },
     options: SHAPES.map((x) => ({ id: x.id, body: <ShapeSvg s={x.id} size={110} /> })),
     answer: s.id,
-    after: s.line,
+    say: { voice: 'en', text: s.id },
     layout: 'pics',
   }))
   const things: Round[] = SHAPE_THINGS.map((t) => ({
     key: 'thing-' + t.pic,
     visual: <Pic k={t.pic} cls="big-pic obj" />,
     caption: <span className="q-text">What shape is it? · Hangi şekil?</span>,
-    options: SHAPES.filter((x) => x.id !== 'parallelogram').map((x) => ({ id: x.id, body: <span className="opt-text">{x.id}</span> })),
+    captionDone: <Solved tr={t.line.tr}>{t.line.en}</Solved>,
+    options: SHAPES.filter((x) => x.id !== 'parallelogram').map((x) => ({ id: x.id, body: <span className="opt-text">{x.id}</span>, tr: x.tr })),
     answer: t.shape,
-    after: { ...t.line, voice: 'alya' },
+    say: { voice: 'alya', text: t.line.en },
   }))
   return [...find, ...things]
 }
@@ -52,9 +53,15 @@ function prepTest(): Round[] {
     key: 'test-' + r.n,
     visual: <Scene items={prepItems(r)} />,
     caption: <PrepSentence {...r} blank />,
-    options: (['in', 'on', 'under'] as Prep[]).map((p) => ({ id: p, body: <span className={'opt-text prep prep-' + p}>{p}</span> })),
+    captionDone: (
+      <>
+        <PrepSentence {...r} />
+        <span className="cap-tr">{r.line.tr}</span>
+      </>
+    ),
+    options: (['in', 'on', 'under'] as Prep[]).map((p) => ({ id: p, body: <span className={'opt-text prep prep-' + p}>{p}</span>, tr: PREP_TR[p] })),
     answer: r.prep,
-    after: r.line,
+    say: { voice: 'en', text: r.line.en },
   }))
 }
 
@@ -73,13 +80,8 @@ export const animalSteps: StepDef[] = [
               <span className="big-word">{a.id}</span>
             </>
           ),
-          back: (
-            <>
-              <span className="big-tr">{a.tr}</span>
-              <span className="small-en">{a.line.en}</span>
-            </>
-          ),
-          say: [{ voice: 'en', text: a.line.en }],
+          back: <span className="big-tr">{a.tr}</span>,
+          say: [{ voice: 'en', text: a.id }],
           sayBack: [{ voice: 'tr', text: a.tr }],
         }))}
       />
@@ -99,13 +101,8 @@ export const animalSteps: StepDef[] = [
               <span className="big-word">{s.id}</span>
             </>
           ),
-          back: (
-            <>
-              <span className="big-tr">{s.tr}</span>
-              <span className="small-en">{s.line.en}</span>
-            </>
-          ),
-          say: [{ voice: 'en', text: s.line.en }],
+          back: <span className="big-tr">{s.tr}</span>,
+          say: [{ voice: 'en', text: s.id }],
           sayBack: [{ voice: 'tr', text: s.tr }],
         }))}
       />
@@ -131,7 +128,6 @@ export const animalSteps: StepDef[] = [
             <>
               <span className="big-tr">{PREP_TR[r.prep]}</span>
               <span className="card-sentence tr-s">{r.line.tr}</span>
-              <span className="small-en">{r.line.en}</span>
             </>
           ),
           say: [{ voice: 'en', text: r.line.en }],

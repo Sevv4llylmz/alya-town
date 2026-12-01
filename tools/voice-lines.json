@@ -916,32 +916,64 @@
   "text": "elephant"
  },
  {
+  "voice": "tr",
+  "text": "fil"
+ },
+ {
   "voice": "en",
   "text": "rat"
+ },
+ {
+  "voice": "tr",
+  "text": "fare"
  },
  {
   "voice": "en",
   "text": "lizard"
  },
  {
+  "voice": "tr",
+  "text": "kertenkele"
+ },
+ {
   "voice": "en",
   "text": "frog"
+ },
+ {
+  "voice": "tr",
+  "text": "kurbağa"
  },
  {
   "voice": "en",
   "text": "spider"
  },
  {
+  "voice": "tr",
+  "text": "örümcek"
+ },
+ {
   "voice": "en",
   "text": "duck"
+ },
+ {
+  "voice": "tr",
+  "text": "ördek"
  },
  {
   "voice": "en",
   "text": "dog"
  },
  {
+  "voice": "tr",
+  "text": "köpek"
+ },
+ {
   "voice": "en",
   "text": "cat"
+ },
+ {
+  "voice": "tr",
+  "text": "kedi"
  },
  {
   "voice": "en",
@@ -988,20 +1020,40 @@
   "text": "triangle"
  },
  {
+  "voice": "tr",
+  "text": "üçgen"
+ },
+ {
   "voice": "en",
   "text": "square"
+ },
+ {
+  "voice": "tr",
+  "text": "kare"
  },
  {
   "voice": "en",
   "text": "circle"
  },
  {
+  "voice": "tr",
+  "text": "daire"
+ },
+ {
   "voice": "en",
   "text": "parallelogram"
  },
  {
+  "voice": "tr",
+  "text": "paralelkenar"
+ },
+ {
   "voice": "en",
   "text": "rectangle"
+ },
+ {
+  "voice": "tr",
+  "text": "dikdörtgen"
  },
  {
   "voice": "en",

@@ -69,15 +69,17 @@ def letter_cloud(ch, font_path):
 
 def main():
     out = {}
+    # small and capital letters both count: a word may start with a capital
     for ch in string.ascii_lowercase:
         out[ch] = []
-        for fp in FONTS:
-            path = Path('C:/Windows/Fonts') / fp
-            if not path.exists():
-                continue
-            c = letter_cloud(ch, str(path))
-            if c:
-                out[ch].append(c)
+        for form in (ch, ch.upper()):
+            for fp in FONTS:
+                path = Path('C:/Windows/Fonts') / fp
+                if not path.exists():
+                    continue
+                c = letter_cloud(form, str(path))
+                if c:
+                    out[ch].append(c)
     dest = ROOT / 'src' / 'write' / 'letters.json'
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, separators=(',', ':')))

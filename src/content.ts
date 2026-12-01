@@ -134,7 +134,7 @@ export const ANIMALS: { id: string; pic: string; tr: string; line: Line }[] = [
   ['dog', 'animal/dog', 'köpek'],
   ['cat', 'cat/sit', 'kedi'],
 ].map(([id, pic, tr]) => ({ id, pic, tr, line: L(`It's ${/^[aeiou]/.test(id) ? 'an' : 'a'} ${id}.`, `Bu bir ${tr}.`) }))
-ANIMALS.forEach((a) => reg('en', a.id))
+ANIMALS.forEach((a) => (reg('en', a.id), reg('tr', a.tr)))
 export type Shape = 'triangle' | 'square' | 'circle' | 'parallelogram' | 'rectangle'
 export const SHAPES: { id: Shape; tr: string; colour: string; line: Line }[] = [
   ['triangle', 'üçgen', '#f08a3c'],
@@ -143,7 +143,7 @@ export const SHAPES: { id: Shape; tr: string; colour: string; line: Line }[] = [
   ['parallelogram', 'paralelkenar', '#3f6fd6'],
   ['rectangle', 'dikdörtgen', '#e04a5a'],
 ].map(([id, tr, colour]) => ({ id: id as Shape, tr, colour, line: L(`It's a ${id}.`, `Bu bir ${tr}.`) }))
-SHAPES.forEach((s) => reg('en', s.id))
+SHAPES.forEach((s) => (reg('en', s.id), reg('tr', s.tr)))
 export const FIND_SHAPE = Object.fromEntries(SHAPES.map((s) => [s.id, L(`Find the ${s.id}!`, `${s.tr[0].toLocaleUpperCase('tr') + s.tr.slice(1)} hangisi? Onu bul!`)])) as Record<Shape, Line>
 /** things around us and their shape (from the book: "My book is a rectangle.") */
 export const SHAPE_THINGS: { pic: string; shape: Shape; line: Line }[] = [
