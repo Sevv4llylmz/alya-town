@@ -54,7 +54,7 @@ export function usePlaying() {
 export function Bg({ name, soft = true }: { name: string; soft?: boolean }) {
   const portrait = usePortrait()
   return (
-    <div className={'bg bg-' + name} style={{ backgroundImage: name === 'sirk' ? undefined : `url(${bgUrl(name, portrait)})` }}>
+    <div className={'bg bg-' + name} style={{ backgroundImage: `url(${bgUrl(name, portrait)})` }}>
       {soft && <div className="bg-soft" />}
     </div>
   )

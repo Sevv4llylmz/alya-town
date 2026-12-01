@@ -24,7 +24,7 @@ SHEETS = {
     'esya-yer': ('obj', ['handbag', 'backpack', 'pencil-case', 'book', 'table', 'bag'], 3),
 }
 SINGLES = {'zamir-he': 'he', 'zamir-she': 'she', 'zamir-it': 'it', 'zamir-we': 'we', 'zamir-you-cogul': 'you-all', 'zamir-they': 'they'}
-BGS = ['harita', 'kutuphane', 'tiyatro', 'oyun-parki', 'hayvan-parki']
+BGS = ['harita', 'kutuphane', 'tiyatro', 'oyun-parki', 'hayvan-parki', 'sirk']
 sizes = {}
 
 
