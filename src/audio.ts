@@ -117,9 +117,26 @@ export async function playBoth(en: string, tr: string) {
 if (typeof window !== 'undefined') window.addEventListener('pointerdown', () => ctx && ctx.state !== 'running' && ctx.resume())
 
 /** little game sounds, made on the fly (no files) */
-export function sfx(kind: 'good' | 'bad' | 'pop' | 'star') {
+export function sfx(kind: 'good' | 'bad' | 'pop' | 'star' | 'whistle' | 'applause') {
   if (!ctx) return
-  const notes: Record<typeof kind, [number, number][]> = {
+  if (kind === 'applause') return applause()
+  if (kind === 'whistle') {
+    const t = ctx.currentTime
+    for (const [f, at, d] of [[880, 0, 0.35], [988, 0.4, 0.6]] as const) {
+      const o = ctx.createOscillator()
+      const g = ctx.createGain()
+      o.type = 'square'
+      o.frequency.value = f
+      g.gain.setValueAtTime(0.0001, t + at)
+      g.gain.exponentialRampToValueAtTime(0.06, t + at + 0.04)
+      g.gain.exponentialRampToValueAtTime(0.0001, t + at + d)
+      o.connect(g).connect(ctx.destination)
+      o.start(t + at)
+      o.stop(t + at + d + 0.05)
+    }
+    return
+  }
+  const notes: Record<'good' | 'bad' | 'pop' | 'star', [number, number][]> = {
     good: [[660, 0], [880, 0.09]],
     bad: [[300, 0], [230, 0.12]],
     pop: [[520, 0]],
@@ -137,5 +154,26 @@ export function sfx(kind: 'good' | 'bad' | 'pop' | 'star') {
     o.connect(g).connect(ctx.destination)
     o.start(t0 + at)
     o.stop(t0 + at + 0.25)
+  }
+}
+
+/** short clapping: bursts of filtered noise */
+function applause() {
+  if (!ctx) return
+  const t0 = ctx.currentTime
+  const len = Math.floor(ctx.sampleRate * 0.05)
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate)
+  const d = buf.getChannelData(0)
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len)
+  for (let k = 0; k < 26; k++) {
+    const src = ctx.createBufferSource()
+    src.buffer = buf
+    const f = ctx.createBiquadFilter()
+    f.type = 'bandpass'
+    f.frequency.value = 1200 + Math.random() * 1500
+    const g = ctx.createGain()
+    g.gain.value = 0.25 * (1 - k / 30)
+    src.connect(f).connect(g).connect(ctx.destination)
+    src.start(t0 + k * 0.045 + Math.random() * 0.03)
   }
 }

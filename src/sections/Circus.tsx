@@ -1,4 +1,5 @@
-import { CT, FEELINGS, FEEL_TR, FILL, PREP_ROUNDS, SPELL, lookAlikes, numWord, type Feeling } from '../content'
+import { Juggle } from './games/Juggle'
+import { CT, GT, FEELINGS, FEEL_TR, FILL, PREP_ROUNDS, SPELL, lookAlikes, numWord, type Feeling } from '../content'
 import { Quiz, type Round } from '../components/Quiz'
 import { img, shuffle } from '../components/ui'
 import { prepRound } from './Animals'
@@ -13,16 +14,6 @@ import type { StepDef } from './Section'
 const randomNumbers = (k: number) => shuffle(Array.from({ length: 100 }, (_, i) => i + 1)).slice(0, k)
 const ballOptions = (n: number) => shuffle([n, ...shuffle(lookAlikes(n)).slice(0, 3)]).map((x) => ({ id: String(x), body: <span className="ball-num">{x}</span> }))
 
-function ballRounds(): Round[] {
-  return randomNumbers(8).map((n) => ({
-    key: 'ball-' + n,
-    ask: { voice: 'en', text: numWord(n) },
-    options: ballOptions(n),
-    answer: String(n),
-    say: { voice: 'en', text: numWord(n) },
-    layout: 'balls',
-  }))
-}
 function readRounds(): Round[] {
   return randomNumbers(6).map((n) => ({
     key: 'read-' + n,
@@ -60,7 +51,7 @@ function magicRounds(): Round[] {
 }
 
 export const circusSteps: StepDef[] = [
-  { name: 'Number balls', line: CT.balls, render: (done) => <Quiz rounds={ballRounds()} onDone={done} /> },
+  { name: 'Juggling', line: GT.juggle, render: (done) => <Juggle onDone={done} /> },
   { name: 'Read the number', line: CT.read, render: (done) => <Quiz rounds={readRounds()} onDone={done} /> },
   { name: 'Clown', line: CT.clown, render: (done) => <Quiz rounds={clownRounds()} onDone={done} /> },
   { name: 'Pet tricks', line: CT.pets, render: (done) => <Quiz rounds={shuffle(PREP_ROUNDS).slice(0, 5).map(prepRound)} onDone={done} /> },

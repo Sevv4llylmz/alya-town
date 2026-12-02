@@ -1,4 +1,5 @@
-import { ARE_YOU, FEELINGS, FEEL_TR, FT, HOW_TEACHER, IM, NO, SHE, YES, type Feeling } from '../content'
+import { Memory } from './games/Memory'
+import { GT, ARE_YOU, FEELINGS, FEEL_TR, FT, HOW_TEACHER, IM, NO, SHE, YES, type Feeling } from '../content'
 import { Deck } from '../components/Deck'
 import { Quiz, type Round } from '../components/Quiz'
 import { img, pick, shuffle } from '../components/ui'
@@ -73,6 +74,7 @@ export const feelingSteps: StepDef[] = [
       />
     ),
   },
+  { name: 'Curtains', line: GT.memory, render: (done) => <Memory onDone={done} /> },
   { name: 'Listen', line: FT.find, render: (done) => <Quiz rounds={findRounds()} onDone={done} /> },
   { name: 'Are you…?', line: FT.ask, render: (done) => <Quiz rounds={askRounds()} onDone={done} /> },
   { name: 'She’s…', line: FT.teacher, render: (done) => <Quiz rounds={teacherRounds()} onDone={done} doneLabel="Finish" /> },

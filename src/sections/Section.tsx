@@ -1,8 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Map as MapIcon, Star } from 'lucide-react'
+import { Map as MapIcon, Star, Ticket } from 'lucide-react'
 import { SECTIONS, T, type Line, type SectionId } from '../content'
 import { Bg, Header, Steps, img, useSaved } from '../components/ui'
 import { play, sfx, stop } from '../audio'
+import { ApplauseMeter, Reactions, TicketBadge } from '../components/Fun'
+import { getTickets } from '../game'
 
 export interface StepDef {
   name: string
@@ -26,7 +28,12 @@ export function Section({ id, steps, back, finish }: { id: SectionId; steps: Ste
     <div className="screen">
       <Bg name={meta.bg} />
       <Header line={step.line} back={back} n={meta.n} title={`${meta.en} · ${meta.tr}`} />
-      <Steps names={steps.map((s) => s.name)} at={at} onPick={go} />
+      <div className="steps-row">
+        <Steps names={steps.map((s) => s.name)} at={at} onPick={go} />
+        <TicketBadge />
+        {id === 'circus' && <ApplauseMeter goal={38} />}
+      </div>
+      <Reactions />
       <div className="step-area" key={at}>
         {step.render(() => {
           if (at + 1 < steps.length) go(at + 1)
@@ -47,6 +54,7 @@ function WinCard({ id, title, onMap }: { id: SectionId; title: string; onMap: ()
   const line = id === 'circus' ? T.circusDone : T.sectionDone
   useEffect(() => {
     sfx('star')
+    sfx('applause')
     const t = setTimeout(() => play('en', line.en), 400)
     return () => clearTimeout(t)
   }, [line.en])
@@ -68,6 +76,7 @@ function WinCard({ id, title, onMap }: { id: SectionId; title: string; onMap: ()
           <h1 className="title">{id === 'circus' ? 'Circus Star!' : 'You did it!'}</h1>
           <div className="tr big">{id === 'circus' ? 'Sirkin yıldızı sensin!' : 'Başardın!'}</div>
           <div className="win-place">{title}</div>
+          <div className="win-tickets"><Ticket size={24} /> {getTickets()}</div>
           <button className="btn btn-teal big-btn pulse" onClick={onMap}>
             <MapIcon size={28} /> Map
           </button>

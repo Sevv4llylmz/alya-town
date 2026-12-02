@@ -95,6 +95,21 @@ function Start({ onReady }: { onReady: () => void }) {
 /** the town map: the picture is shown whole (no cropping), the places are buttons on the painted clearings */
 function MapScreen({ stars, go, won, clearWon }: { stars: SectionId[]; go: (s: Screen) => void; won: SectionId | null; clearWon: () => void }) {
   const portrait = usePortrait()
+  // Alya stands at the last place she visited and walks to the next one before it opens
+  const [at, setAt] = useSaved<number>('alya-at', 0)
+  const [walking, setWalking] = useState(false)
+  const pos = (k: number) => (portrait ? SPOTS[k].p : SPOTS[k].l)
+  const [ax, ay] = pos(at)
+  const enter = (k: number) => {
+    if (walking) return
+    const s = SECTIONS[k]
+    clearWon()
+    if (k === at) return go(s.id)
+    setWalking(true)
+    setAt(k)
+    sfx('pop')
+    setTimeout(() => go(s.id), 950)
+  }
   useEffect(() => {
     if (won) sfx('star')
   }, [won])
@@ -112,11 +127,7 @@ function MapScreen({ stars, go, won, clearWon }: { stars: SectionId[]; go: (s: S
                 key={k}
                 className={'spot' + (s ? '' : ' locked') + (s && stars.includes(s.id) ? ' has-star' : '') + (s && won === s.id ? ' just-won' : '')}
                 style={{ left: x + '%', top: y + '%' }}
-                onClick={() => {
-                  clearWon()
-                  if (s) go(s.id)
-                  else playBoth(T.soon.en, T.soon.tr)
-                }}
+                onClick={() => (s ? enter(k) : playBoth(T.soon.en, T.soon.tr))}
                 aria-label={s ? s.en : 'Soon'}
               >
                 {s ? <span className="spot-num">{s.n}</span> : <Lock size={26} />}
@@ -132,6 +143,7 @@ function MapScreen({ stars, go, won, clearWon }: { stars: SectionId[]; go: (s: S
               </button>
             )
           })}
+          <img className={'map-alya' + (walking ? ' walking' : '')} src={img(walking ? 'alya/jump' : 'alya/wave')} alt="Alya" style={{ left: ax + '%', top: ay + '%' }} />
         </div>
       </div>
       <Header line={T.map} pose={won ? 'teacher/clap' : 'teacher/talk'} />

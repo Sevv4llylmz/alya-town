@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Check, MessageSquareText, RotateCcw, Turtle, Volume2 } from 'lucide-react'
-import { WORDS, WT } from '../content'
+import { GT, WORDS, WT } from '../content'
+import { Balloons } from './games/Balloons'
 import { play, sfx } from '../audio'
 import { Deck } from '../components/Deck'
 import { Foot, shuffle } from '../components/ui'
 import { Board } from '../write/Board'
+import { right } from '../game'
 import type { StepDef } from './Section'
 
 export const wordSteps: StepDef[] = [
@@ -24,6 +26,7 @@ export const wordSteps: StepDef[] = [
       />
     ),
   },
+  { name: 'Letter balloons', line: GT.balloons, render: (done) => <Balloons onDone={done} /> },
   { name: 'Write', line: WT.write, render: (done) => <Write onDone={done} /> },
 ]
 
@@ -78,7 +81,7 @@ function Write({ onDone }: { onDone: () => void }) {
                 {w.w}
               </div>
               {state === 'check' && (
-                <button className="btn btn-teal self-btn" onClick={() => (sfx('star'), setState('right'))}>
+                <button className="btn btn-teal self-btn" onClick={() => (right(), setState('right'))}>
                   <Check size={26} strokeWidth={3} /> Doğru yazdım
                 </button>
               )}

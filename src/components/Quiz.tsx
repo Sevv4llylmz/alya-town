@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Check, Volume2 } from 'lucide-react'
-import { play, sfx } from '../audio'
+import { play } from '../audio'
+import { right as won, wrong as missed } from '../game'
 import { PRAISE, type Voice } from '../content'
 import { Choice, Foot, pick, shuffle, type Mark } from './ui'
 
@@ -55,11 +56,11 @@ export function Quiz({ rounds: given, onDone, doneLabel = 'Next' }: { rounds: Ro
     if (right) return
     if (id === r.answer) {
       setRight(true)
-      sfx('good')
+      won()
       if (r.say) play(r.say.voice, r.say.text)
       else play('en', pick(PRAISE))
     } else {
-      sfx('bad')
+      missed()
       setWrong((w) => [...w, id])
     }
   }

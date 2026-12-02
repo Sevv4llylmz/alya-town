@@ -1,4 +1,6 @@
-import { ANIMALS, AT, FIND_SHAPE, PREP_ROUNDS, PREP_TR, SHAPES, SHAPE_THINGS, type Prep, type Shape } from '../content'
+import { Catch } from './games/Catch'
+import { HideSeek } from './games/HideSeek'
+import { GT, ANIMALS, AT, FIND_SHAPE, PREP_ROUNDS, PREP_TR, SHAPES, SHAPE_THINGS, type Prep, type Shape } from '../content'
 import { Deck } from '../components/Deck'
 import { Quiz, Solved, type Round } from '../components/Quiz'
 import { Scene, prepItems } from '../components/Scene'
@@ -107,6 +109,7 @@ export const animalSteps: StepDef[] = [
       />
     ),
   },
+  { name: 'Catch', line: GT.catch, render: (done) => <Catch onDone={done} /> },
   { name: 'Find the shape', line: AT.findShape, render: (done) => <Quiz rounds={shapeRounds()} onDone={done} /> },
   {
     name: 'In, on, under',
@@ -135,5 +138,6 @@ export const animalSteps: StepDef[] = [
       />
     ),
   },
+  { name: 'Hide and seek', line: GT.hide, render: (done) => <HideSeek onDone={done} /> },
   { name: 'Test', line: AT.test, render: (done) => <Quiz rounds={prepTest()} onDone={done} doneLabel="Finish" /> },
 ]

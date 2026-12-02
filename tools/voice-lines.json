@@ -1770,5 +1770,337 @@
  {
   "voice": "tr",
   "text": "Sihirli kelimeler! Hangisi doğru yazılmış?"
+ },
+ {
+  "voice": "en",
+  "text": "Listen. Pop the letters in the right order!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kelimeyi dinle. Harf balonlarını doğru sırayla patlat!"
+ },
+ {
+  "voice": "en",
+  "text": "Open two curtains. Find the pairs!"
+ },
+ {
+  "voice": "tr",
+  "text": "İki perde aç. Resimle kelimeyi eşleştir!"
+ },
+ {
+  "voice": "en",
+  "text": "Make the sentence. Fill the train!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kelimeleri vagonlara koy ve cümleyi kur. Doğru olursa tren hareket eder!"
+ },
+ {
+  "voice": "en",
+  "text": "Hide and seek! Listen and put the animal there."
+ },
+ {
+  "voice": "tr",
+  "text": "Saklambaç! Dinle ve hayvanı söylenen yere sürükle."
+ },
+ {
+  "voice": "en",
+  "text": "Move the basket. Catch the right shapes!"
+ },
+ {
+  "voice": "tr",
+  "text": "Sepeti kaydır. Sadece söylenen şekilleri yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the number ball before it flies away!"
+ },
+ {
+  "voice": "tr",
+  "text": "Söylenen sayı topunu yakala! Toplar zıplıyor, dikkat et!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the triangles!"
+ },
+ {
+  "voice": "tr",
+  "text": "Üçgenleri yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the squares!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kareleri yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the circles!"
+ },
+ {
+  "voice": "tr",
+  "text": "Daireleri yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the parallelograms!"
+ },
+ {
+  "voice": "tr",
+  "text": "Paralelkenarları yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Catch the rectangles!"
+ },
+ {
+  "voice": "tr",
+  "text": "Dikdörtgenleri yakala!"
+ },
+ {
+  "voice": "en",
+  "text": "Put the frog on the table!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kurbağayı masanın üstüne koy!"
+ },
+ {
+  "voice": "en",
+  "text": "Put the frog under the table!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kurbağayı masanın altına koy!"
+ },
+ {
+  "voice": "en",
+  "text": "The frog is under the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Kurbağa masanın altında."
+ },
+ {
+  "voice": "en",
+  "text": "Put the frog in the bag!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kurbağayı çantanın içine koy!"
+ },
+ {
+  "voice": "en",
+  "text": "Put the frog on the book!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kurbağayı kitabın üstüne koy!"
+ },
+ {
+  "voice": "en",
+  "text": "The frog is on the book."
+ },
+ {
+  "voice": "tr",
+  "text": "Kurbağa kitabın üstünde."
+ },
+ {
+  "voice": "en",
+  "text": "Put the lizard on the table!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kertenkeleyi masanın üstüne koy!"
+ },
+ {
+  "voice": "en",
+  "text": "The lizard is on the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Kertenkele masanın üstünde."
+ },
+ {
+  "voice": "en",
+  "text": "Put the lizard under the table!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kertenkeleyi masanın altına koy!"
+ },
+ {
+  "voice": "en",
+  "text": "The lizard is under the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Kertenkele masanın altında."
+ },
+ {
+  "voice": "en",
+  "text": "Put the lizard in the bag!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kertenkeleyi çantanın içine koy!"
+ },
+ {
+  "voice": "en",
+  "text": "Put the lizard on the book!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kertenkeleyi kitabın üstüne koy!"
+ },
+ {
+  "voice": "en",
+  "text": "The lizard is on the book."
+ },
+ {
+  "voice": "tr",
+  "text": "Kertenkele kitabın üstünde."
+ },
+ {
+  "voice": "en",
+  "text": "Put the rat on the table!"
+ },
+ {
+  "voice": "tr",
+  "text": "Fareyi masanın üstüne koy!"
+ },
+ {
+  "voice": "en",
+  "text": "The rat is on the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Fare masanın üstünde."
+ },
+ {
+  "voice": "en",
+  "text": "Put the rat under the table!"
+ },
+ {
+  "voice": "tr",
+  "text": "Fareyi masanın altına koy!"
+ },
+ {
+  "voice": "en",
+  "text": "Put the rat in the bag!"
+ },
+ {
+  "voice": "tr",
+  "text": "Fareyi çantanın içine koy!"
+ },
+ {
+  "voice": "en",
+  "text": "The rat is in the bag."
+ },
+ {
+  "voice": "tr",
+  "text": "Fare çantanın içinde."
+ },
+ {
+  "voice": "en",
+  "text": "Put the rat on the book!"
+ },
+ {
+  "voice": "tr",
+  "text": "Fareyi kitabın üstüne koy!"
+ },
+ {
+  "voice": "en",
+  "text": "Put the spider on the table!"
+ },
+ {
+  "voice": "tr",
+  "text": "Örümceği masanın üstüne koy!"
+ },
+ {
+  "voice": "en",
+  "text": "The spider is on the table."
+ },
+ {
+  "voice": "tr",
+  "text": "Örümcek masanın üstünde."
+ },
+ {
+  "voice": "en",
+  "text": "Put the spider under the table!"
+ },
+ {
+  "voice": "tr",
+  "text": "Örümceği masanın altına koy!"
+ },
+ {
+  "voice": "en",
+  "text": "Put the spider in the bag!"
+ },
+ {
+  "voice": "tr",
+  "text": "Örümceği çantanın içine koy!"
+ },
+ {
+  "voice": "en",
+  "text": "Put the spider on the book!"
+ },
+ {
+  "voice": "tr",
+  "text": "Örümceği kitabın üstüne koy!"
+ },
+ {
+  "voice": "en",
+  "text": "The spider is on the book."
+ },
+ {
+  "voice": "tr",
+  "text": "Örümcek kitabın üstünde."
+ },
+ {
+  "voice": "en",
+  "text": "Put the cat on the table!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kediyi masanın üstüne koy!"
+ },
+ {
+  "voice": "en",
+  "text": "The cat is on the table."
+ },
+ {
+  "voice": "en",
+  "text": "Put the cat under the table!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kediyi masanın altına koy!"
+ },
+ {
+  "voice": "en",
+  "text": "Put the cat in the bag!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kediyi çantanın içine koy!"
+ },
+ {
+  "voice": "en",
+  "text": "The cat is in the bag."
+ },
+ {
+  "voice": "tr",
+  "text": "Kedi çantanın içinde."
+ },
+ {
+  "voice": "en",
+  "text": "Put the cat on the book!"
+ },
+ {
+  "voice": "tr",
+  "text": "Kediyi kitabın üstüne koy!"
  }
 ]

@@ -1,4 +1,5 @@
-import { FILL, PRONS, PT, type Be } from '../content'
+import { FILL, GT, PRONS, PT, type Be } from '../content'
+import { Train } from './games/Train'
 import { Deck } from '../components/Deck'
 import { Quiz, Solved, type Round } from '../components/Quiz'
 import { img, shuffle } from '../components/ui'
@@ -82,5 +83,6 @@ export const pronounSteps: StepDef[] = [
   },
   { name: 'am / is / are', line: PT.be, render: (done) => <Quiz rounds={beRounds()} onDone={done} /> },
   { name: 'Who?', line: PT.who, render: (done) => <Quiz rounds={whoRounds()} onDone={done} /> },
+  { name: 'Train', line: GT.train, render: (done) => <Train onDone={done} /> },
   { name: 'Sentences', line: PT.fill, render: (done) => <Quiz rounds={fillRounds()} onDone={done} doneLabel="Finish" /> },
 ]

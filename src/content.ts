@@ -235,3 +235,33 @@ export const CT = {
   acro: L('The acrobats need am, is or are!', 'Akrobatlara am, is ya da are lazım!'),
   magic: L('Magic words! Which one is right?', 'Sihirli kelimeler! Hangisi doğru yazılmış?'),
 }
+
+// ------------------------------------------------------------------ the little games inside the places
+export const GT = {
+  balloons: L('Listen. Pop the letters in the right order!', 'Kelimeyi dinle. Harf balonlarını doğru sırayla patlat!'),
+  memory: L('Open two curtains. Find the pairs!', 'İki perde aç. Resimle kelimeyi eşleştir!'),
+  train: L('Make the sentence. Fill the train!', 'Kelimeleri vagonlara koy ve cümleyi kur. Doğru olursa tren hareket eder!'),
+  hide: L('Hide and seek! Listen and put the animal there.', 'Saklambaç! Dinle ve hayvanı söylenen yere sürükle.'),
+  catch: L('Move the basket. Catch the right shapes!', 'Sepeti kaydır. Sadece söylenen şekilleri yakala!'),
+  juggle: L('Catch the number ball before it flies away!', 'Söylenen sayı topunu yakala! Toplar zıplıyor, dikkat et!'),
+}
+const SHAPE_PL: Record<Shape, string> = { triangle: 'üçgenleri', square: 'kareleri', circle: 'daireleri', parallelogram: 'paralelkenarları', rectangle: 'dikdörtgenleri' }
+export const CATCH = Object.fromEntries(SHAPES.map((s) => [s.id, L(`Catch the ${s.id}s!`, `${SHAPE_PL[s.id][0].toLocaleUpperCase('tr') + SHAPE_PL[s.id].slice(1)} yakala!`)])) as Record<Shape, Line>
+
+/** hide and seek: put an animal in / on / under a thing */
+export type HideZone = 'on-table' | 'under-table' | 'in-bag' | 'on-book'
+export const HIDE_ANIMALS = ['frog', 'lizard', 'rat', 'spider', 'cat'] as const
+const ACC: Record<string, string> = { frog: 'Kurbağayı', lizard: 'Kertenkeleyi', rat: 'Fareyi', spider: 'Örümceği', cat: 'Kediyi' }
+const ZONE: Record<HideZone, { en: string; to: string; at: string }> = {
+  'on-table': { en: 'on the table', to: 'masanın üstüne', at: 'masanın üstünde' },
+  'under-table': { en: 'under the table', to: 'masanın altına', at: 'masanın altında' },
+  'in-bag': { en: 'in the bag', to: 'çantanın içine', at: 'çantanın içinde' },
+  'on-book': { en: 'on the book', to: 'kitabın üstüne', at: 'kitabın üstünde' },
+}
+export const HIDE: Record<string, { put: Line; is: Line }> = {}
+for (const a of HIDE_ANIMALS)
+  for (const z of Object.keys(ZONE) as HideZone[])
+    HIDE[a + '|' + z] = {
+      put: L(`Put the ${a} ${ZONE[z].en}!`, `${ACC[a]} ${ZONE[z].to} koy!`),
+      is: L(`The ${a} is ${ZONE[z].en}.`, `${animalTr[a]} ${ZONE[z].at}.`),
+    }
