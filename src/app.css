@@ -55,7 +55,7 @@ html, body, #root { height: 100%; overflow: hidden; }
 .map-box { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .map-box.l { width: max(100vw, calc(100dvh * 1672 / 941)); height: max(100dvh, calc(100vw * 941 / 1672)); }
 .map-box.p { width: max(100vw, calc(100dvh * 941 / 1672)); height: max(100dvh, calc(100vw * 1672 / 941)); }
-.map-box img { width: 100%; height: 100%; display: block; }
+.map-box > img:first-child { width: 100%; height: 100%; display: block; }
 .map-screen .hdr { position: relative; z-index: 2; }
 .spot { position: absolute; transform: translate(-50%, -50%); border: none; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .spot-num { width: clamp(46px, 7vmin, 76px); height: clamp(46px, 7vmin, 76px); border-radius: 50%; background: linear-gradient(#a98ae0, #7d5cc4); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 3.8vmin, 38px); display: grid; place-items: center; border: 4px solid #fff; box-shadow: 0 6px 14px rgba(40, 30, 80, .35); animation: bob 2.4s ease-in-out infinite; }
